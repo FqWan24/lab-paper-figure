@@ -50,6 +50,14 @@ class PackageTest(unittest.TestCase):
         self.assertIsNotNone(kept)
         self.assertEqual([s.text for s in kept.iter(svg + "text")], ["x₂", "x₅", "x₆", "x₈"])
 
+    def test_offline_visuals_follow_the_default_palette(self):
+        style = json.loads((SKILL / "assets/style.json").read_text(encoding="utf-8"))
+        for file in (ROOT / "docs/selection.svg", SKILL / "assets/concept-lab.html"):
+            content = file.read_text(encoding="utf-8")
+            self.assertIn(style["font"], content)
+            for token in ("cyan", "ink", "mint", "red"):
+                self.assertIn(style["colors"][token], content)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,7 +2,19 @@
 
 把技术报告画成一对能放进论文的图。**Intro 图**让读者看出原方法在哪个条件下遇到困难。**方法框架图**沿着同一个样本、矩阵或序列，画清楚新方法根据什么改变了结果。
 
-这是一个面向 Codex 的论文绘图 Skill。默认先从 [Top-Conf Paper Figure Gallery](https://topconf-paper-figure-gallery.cn/) 找到并看图复核 **20 篇不同论文**，再借鉴合适的布局和局部画法，按你的样图校准配色、字重和紧凑度。交付可编辑 PPTX、预览和实际借鉴说明。
+这是一个面向 Codex 的论文绘图 Skill。只给技术报告也能开始。默认从 [Top-Conf Paper Figure Gallery](https://topconf-paper-figure-gallery.cn/) 看图复核 **20 篇不同论文**，借鉴布局和局部画法。每次都从包内的样图、样式参数和原生绘图组件起稿。交付可编辑 PPTX、预览和实际借鉴说明。
+
+## 只有报告时的默认画风
+
+以下是同一个假设检索任务的两幅成图。已知第 2 个候选才是目标，比较去掉干扰分量前后的排序。数值由示例向量算出，仅说明机制。
+
+![横排 Intro 图，比较原始相似度和投影后的相似度](lab-paper-figure/assets/intro.png)
+
+![框架图，把投影平面、公共垂足、向量和相似度对齐](lab-paper-figure/assets/framework.png)
+
+[双栏中占一栏的 Intro](lab-paper-figure/assets/intro-column.png) · [双层优化的局部示意](lab-paper-figure/assets/bilevel.png) · [下载四份可编辑示例](https://github.com/FqWan24/lab-paper-figure/releases/download/v1.1.0/lab-paper-figure-examples.zip) · [绘图源码](lab-paper-figure/scripts/examples.py) · [字号、色板和验收指南](lab-paper-figure/references/style.md)
+
+默认英文用 Palatino Linotype。主要短标签加粗，变量粗斜体。按印刷尺寸分配字号、线宽与间距。投稿规范、作者明确要求或指定样图可以覆盖对应设置。字体文件需在排版环境中可用。
 
 ## 一处技术点怎么画
 
@@ -22,16 +34,14 @@
 
 也可从 [Releases](https://github.com/FqWan24/lab-paper-figure/releases/latest) 下载 `lab-paper-figure.zip`，将解压出的 `lab-paper-figure` 文件夹放入 `~/.codex/skills/`。自定义了 `CODEX_HOME` 时放在其 `skills/` 下。检查最终路径只有一层技能名，即 `skills/lab-paper-figure/SKILL.md`。若本机已有同名定制版，先备份并比对差异。
 
-重启 Codex，打开自己的论文项目，输入 `$` 查找 `lab-paper-figure`。把技术报告、投稿模板和可供参考的风格样图放在项目里。只有报告也能开始。
+重启 Codex，打开论文项目，输入 `$` 查找 `lab-paper-figure`。检查实际调用的目录是否有 `assets/style.json`、`assets/framework.png`、`scripts/labdraw.py` 和 `scripts/style_check.py`。更新 GitHub 不会自动替换之前安装的副本。已有同名定制版时，可把公开包解压到项目内单独的工具目录，在新会话中明确指定该目录下的 `SKILL.md`。
 
 ## 复制一条试用
 
 ### 从报告画一套新图
 
 ```text
-用 $lab-paper-figure 阅读 report.md。只根据报告内容设计，不看本稿原图。
-这是双栏论文，Intro 占一栏，框架图跨两栏。请参考 style/ 中的配色和字重，
-重新匹配并看图复核 20 篇框架图。给我可编辑 PPTX、预览、图注和借鉴对照。
+用 $lab-paper-figure 根据 report.md 画 Intro 图和框架图，给我可编辑 PPT 和预览。
 ```
 
 ### 只改一个核心点
@@ -63,9 +73,17 @@
 
 ## 本地运行工具
 
-绘图由 Codex 结合当前环境的 PPTX 创作与渲染工具完成。仓库内的 Python 脚本负责检索、对象检查、借鉴对照和校样。单独执行检索命令只会生成候选清单。
+Codex 根据报告设计图形关系，再调用组件或适合该论文的创作工具绘制。内置组件支持原生文字与上下标、矢量图形、矩阵、特征条、箭头和嵌套分组。生成示例命令会重建上面的四份可编辑示意文件。它不读取论文，也不会替你选择论文布局。
 
-在仓库根目录运行，需 Python 3.10 或更高版本。基础检索、PPT 对象分析和对照页生成只需标准库。可选依赖 Pillow 用于生成缩略图联系表，PyMuPDF 用于检查 PDF 缩印效果。
+在仓库根目录运行，需 Python 3.10 或更高版本。原生组件、示例、PPTX 检查与基础检索只依赖标准库。解压发布包后也可在 `lab-paper-figure` 文件夹的上一级运行。
+
+```sh
+python lab-paper-figure/scripts/examples.py --out work/examples
+python lab-paper-figure/scripts/style_check.py work/examples/framework.pptx --width-pt 396 --strict --json work/framework-style-report.json
+python lab-paper-figure/scripts/style_check.py work/examples/intro-column.pptx --width-pt 216 --strict
+```
+
+检查器读取实际 PPTX，列出字体、加粗比例、纸面字号、线宽、配色和外沿。可加 `--pdf 对应文件.pdf` 核对导出时的字体替换。缩印后仍需目视检查技术关系、裁切和可读性。可选依赖 Pillow 用于缩略图联系表，PyMuPDF 用于 PDF 校样。
 
 ```sh
 python -m pip install -r lab-paper-figure/requirements.txt
@@ -84,6 +102,6 @@ python -B -m unittest discover -s tests -v
 
 ## 来源与许可
 
-本项目的原创代码、文档和交互示例采用 [MIT 许可证](LICENSE)。感谢 [Top-Conf Paper Figure Gallery](https://topconf-paper-figure-gallery.cn/) 提供论文图检索和 PPT 下载入口。本项目独立维护，外部链接、可用图目和可编辑程度可能变化。
+本项目的原创代码、文档、样图和交互示例采用 [MIT 许可证](LICENSE)。感谢 [Top-Conf Paper Figure Gallery](https://topconf-paper-figure-gallery.cn/) 提供论文图检索和 PPT 下载入口。本项目独立维护，外部链接、可用图目和可编辑程度可能变化。
 
 公开包只含绘图方法、工具、原创示意和少量参考位置标注。论文原图、参考 PPT、作者样图和本地缓存均不随包分发。引用论文请保留出处，直接复用第三方素材前请核实相应授权。

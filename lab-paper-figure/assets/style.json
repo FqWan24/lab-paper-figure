@@ -1,0 +1,60 @@
+{
+  "version": "1.1.0",
+  "font": "Palatino Linotype",
+  "fallbacks": [
+    "Book Antiqua",
+    "Palatino",
+    "TeX Gyre Pagella",
+    "URW Palladio L"
+  ],
+  "cjk_font": "SimSun",
+  "width_pt": 396,
+  "roles": {
+    "heading": 8.7,
+    "section": 8.15,
+    "label": 7.5,
+    "detail": 6.6,
+    "variable": 7.5,
+    "loss": 8.65,
+    "cell": 6.6,
+    "small": 6.2
+  },
+  "lines": {
+    "outline": 0.68,
+    "grid": 0.35,
+    "axis": 0.57,
+    "flow": 0.9,
+    "focus": 1.05,
+    "guide": 0.43
+  },
+  "colors": {
+    "ink": "#17191F",
+    "navy": "#1C3547",
+    "muted": "#43525A",
+    "line": "#46525B",
+    "light": "#F6F7F8",
+    "paper": "#FFFFFF",
+    "cyan": "#A2D6DC",
+    "cyanInk": "#135F72",
+    "cyanPale": "#D8EFF1",
+    "gold": "#FDE499",
+    "goldInk": "#92570E",
+    "goldPale": "#FFF3CF",
+    "violet": "#C6AFE9",
+    "violetInk": "#593781",
+    "violetPale": "#E8DFF7",
+    "mint": "#BBDED3",
+    "mintInk": "#126458",
+    "mintPale": "#E4F3EC",
+    "red": "#BD171E",
+    "redPale": "#FEEDE8",
+    "feedback": "#B01821"
+  },
+  "check": {
+    "min_bold": 0.7,
+    "min_text_pt": 6,
+    "max_text_pt": 10,
+    "max_chars": 360,
+    "margin": 0.06
+  }
+}

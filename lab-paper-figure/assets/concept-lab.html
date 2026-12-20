@@ -516,18 +516,18 @@
           lab: "例 11 · TwinPrune",
         },
       ];
-      const ink = "#172735",
-        blue = "#19699a",
-        sky = "#aed9f1",
-        orange = "#bd511a",
-        peach = "#ffd09d",
-        jade = "#16816a",
-        mint = "#b9e4cd",
-        purple = "#70509e",
-        violet = "#d9c9f1",
-        grey = "#758796",
-        pale = "#e6edf2",
-        red = "#b43136",
+      const ink = "#17191F",
+        blue = "#135F72",
+        sky = "#A2D6DC",
+        orange = "#92570E",
+        peach = "#FDE499",
+        jade = "#126458",
+        mint = "#BBDED3",
+        purple = "#593781",
+        violet = "#C6AFE9",
+        grey = "#43525A",
+        pale = "#F6F7F8",
+        red = "#BD171E",
         white = "#ffffff";
       let tab = 0,
         mode = 0,
@@ -594,7 +594,7 @@
               "text-anchor": anchor,
               "font-size": s,
               fill: c,
-              "font-family": "Times New Roman, Times, serif",
+              "font-family": "Palatino Linotype, Book Antiqua, Palatino, TeX Gyre Pagella, URW Palladio L, serif",
               "font-style": it ? "italic" : "normal",
               "font-weight": b ? 700 : 400,
             },
@@ -728,8 +728,8 @@
             6,
             4,
             on ? "#ffeddb" : "#f1f1ed",
-            on ? "#c58247" : grey,
-            on ? "#efcaa1" : "#d6d7cf",
+            on ? "#92570E" : grey,
+            on ? "#FDE499" : "#d6d7cf",
           );
           poly(
             [
@@ -737,7 +737,7 @@
               [p, 208],
               [p, g],
             ],
-            on ? "#ffdab0" : "#dce1e2",
+            on ? "#FFF3CF" : "#dce1e2",
             "none",
             1,
             { opacity: 0.66 },
@@ -788,7 +788,7 @@
               c = i < 5 ? blue : orange,
               shade = i < 5 ? sky : peach,
               h = vals[i] * 64;
-            box(x, 48, 33, 126, i < 5 ? "#edf6fc" : "#fff3e7");
+            box(x, 48, 33, 126, i < 5 ? "#D8EFF1" : "#FFF3CF");
             box(x, 113 - Math.max(0, h), 33, Math.abs(h), i < 5 ? shade : "url(#stripe)", c, 1.7);
             txt(x + 16, 196, "q" + "₁₂₃₄₅₆₇₈"[i], 18, c, 1, 1);
             box(x, 258, 33, 27, i < 5 ? sky : "#f5f6f6", i < 5 ? blue : "#cbd3d7", 1);
@@ -851,7 +851,7 @@
         for (let j = 0; j < 2; j++) {
           let x, y, X, Y;
           let c = j ? jade : blue,
-            b = j ? "#ddf4e9" : "#e1f1fc";
+            b = j ? "#E4F3EC" : "#D8EFF1";
           if (j) {
             x = 208;
             X = 152;
@@ -876,7 +876,7 @@
         txt(386, 26, "Weights", 23);
         txt(386, 66, "Mixing ratio", 19, ink, 0);
         let w1 = 151 * a;
-        box(311, 94, 151, 47, "#e3f1f1", ink, 1.5);
+        box(311, 94, 151, 47, "#E4F3EC", ink, 1.5);
         box(311, 94, w1, 47, sky, blue, 1.6);
         box(311 + w1, 94, 151 - w1, 47, mint, jade, 1.6);
         txt(386, 176, "α₁ = " + a.toFixed(2), 22, blue, 1, 1);
@@ -905,8 +905,8 @@
         dot(x + 92, y - 33, 5, blue);
         txt(x - 65, 87, "δ₂", 22, jade, 1, 1);
         txt(x + 114, 186, "δ₁", 22, blue, 1, 1);
-        cloud(x, y, purple, "#f1eafa", 17, false, 0.93);
-        cloud(X, Y, orange, "#fff1d9", -19, false, 1);
+        cloud(x, y, purple, "#E8DFF7", 17, false, 0.93);
+        cloud(X, Y, orange, "#FFF3CF", -19, false, 1);
         arrow(x, y, X, Y, ink, 3.4, 12);
         dot(x, y, 6, purple, white, 1.8);
         poly(
@@ -958,7 +958,7 @@
               " 206 " +
               (x + W) +
               " 174 Z",
-            i % 2 ? "#d2e8f6" : "#c6e8df",
+            i % 2 ? "#D8EFF1" : "#E4F3EC",
           );
         });
         a.forEach((p, i) => {
@@ -1076,7 +1076,7 @@
           let X = 534 + 63 * i;
           let total = V.reduce((s, row, k) => s + row[i] * A[1][k], 0);
           let t = V[j][i] * A[1][j];
-          box(X, 272 - 81 * total, 45, 81 * total, "#e4e2f0", purple, 1.5);
+          box(X, 272 - 81 * total, 45, 81 * total, "#E8DFF7", purple, 1.5);
           box(X, 272 - 81 * t, 45, 81 * t, peach, orange, 1.7);
         }
         line(525, 272, 778, 272, ink, 2);
@@ -1094,11 +1094,11 @@
           modes: ["多点投影", "正交基坐标", "丢弃残差", "单个梯度"],
           refs: [0, 1],
           txt: [
-            "蓝色网格表示目标子空间。橙色剖面随梯度抬起，底边和带斜纹的垂边分别对应投影与残差。",
+            "青色网格表示目标子空间。金色剖面随梯度抬起，底边和带斜纹的垂边分别对应投影与残差。",
             "要跟踪一个向量，保留垂足、直角和分量。若前一步刚得到一组正交基，可切到正交基坐标。",
             "直角标在投影与残差之间。正交分解本身没有规定下游怎样使用它们。",
           ],
-          note: "Π 表示到子空间 S 的正交投影。橙色网格是穿过向量的辅助剖面。滑块控制残差的相对大小。",
+          note: "Π 表示到子空间 S 的正交投影。金色网格是穿过向量的辅助剖面。滑块控制残差的相对大小。",
         },
         {
           name: "原型漂移",
@@ -1109,7 +1109,7 @@
           f: drift,
           refs: [4, 5],
           txt: [
-            "左边用空心、实心中心标记同一类别在两种表示下的位置。右边把两条偏移移到共同起点，橙色菱形随权重在两端之间移动。",
+            "左边用空心、实心中心标记同一类别在两种表示下的位置。右边把两条偏移移到共同起点，金色菱形随权重在两端之间移动。",
             "保留一对来源、权重条和目标位置。要讲校准效果时，后接同一类别的预测前后对照。",
             "同一尺度下，非负归一化加权结果落在两个候选端点之间。不能为了显眼把合成位移随意拉长。",
           ],
@@ -1139,9 +1139,9 @@
           f: attention,
           refs: [2, 6],
           txt: [
-            "蓝色查询行与绿色键列相交，得到橙色权重。右侧值矩阵点亮对应行，底部橙段标出这个值对各输出维度的贡献。",
+            "青色查询行与绿色键列相交，得到金色权重。右侧值矩阵点亮对应行，底部金色段标出这个值对各输出维度的贡献。",
             "核心是行、列、交点、同索引的值。可略掉线性层，把空间留给交点与成分占比。",
-            "切换观察对象不会改变整个输出。橙色只代表一项贡献。若值可为负，需改用带零线的正负分量。",
+            "切换观察对象不会改变整个输出。金色只代表一项贡献。若值可为负，需改用带零线的正负分量。",
           ],
           note: "固定第二个查询，按行归一化。示例用非负值向量。改变键的序号只改变高亮项，完整加权和保持不变。",
         },
@@ -1205,7 +1205,7 @@
         let texts =
           !tab && m === 0
             ? [
-                "上层的四个梯度端点各自在蓝色网格上留下落点。橙色竖线表示投影舍掉的部分。重点看第三对点，底面上的投影和带斜纹的竖段分别对应投影和残差。",
+                "上层的四个梯度端点各自在青色网格上留下落点。金色竖线表示投影舍掉的部分。重点看第三对点，底面上的投影和带斜纹的竖段分别对应投影和残差。",
                 "有空间时保留多点对应。若只想解释单个梯度，切到单个梯度和丢弃残差看同位对照。接在 SVD 后面可直接用正交基坐标。",
                 "梯度分量互相正交。上层四边形只连接示意端点，不能读成第二个子空间或任务的真实分布。",
               ]
@@ -1219,7 +1219,7 @@
         qa(".desc p").forEach((p, i) => (p.textContent = texts[i]));
         q("#legend").textContent =
           !tab && m === 0
-            ? "四个梯度共用同一投影。调节残差时，蓝色落点保持不动。右侧列出第三个向量的分解。"
+            ? "四个梯度共用同一投影。调节残差时，青色落点保持不动。右侧列出第三个向量的分解。"
             : basis
               ? "同一原理的八维示例。前五个基向量张成投影子空间，后三个张成正交补。色带标出各自坐标位置。"
               : a.note;
@@ -1235,7 +1235,7 @@
         buf =
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" style="height:auto" stroke-linejoin="round" stroke-linecap="round"><defs>';
         for (let [id, f, c] of [
-          ["stripe", peach, "#bd642e"],
+          ["stripe", peach, "#92570E"],
           ["muted", "#f7f8fa", "#b6c0c5"],
         ])
           buf +=

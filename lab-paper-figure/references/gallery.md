@@ -4,6 +4,8 @@
 
 ## 按任务和结构找候选
 
+盲画时先省略 `--previews`，只看 `pool.json` 的题名、ID、论文链接和图片文件名。对标题变体和同稿版本追加 `--exclude` 再查。它匹配题名子串或完整图库 ID，不能直接按文件名排除。补位的候选也要核对。确认没有目标稿后，使用相同索引和筛选条件加 `--previews`，不要同时刷新索引。局部补查也按这一步操作。
+
 ```sh
 python lab-paper-figure/scripts/gallery.py search --topic "semi-supervised" --structure "teacher student consistency" --focus "confidence threshold" --aspect 2.4 --pool 45 --previews --out work/figures
 ```

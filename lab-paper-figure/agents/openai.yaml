@@ -1,4 +1,4 @@
 interface:
   display_name: "Lab Paper Figure · 论文绘图"
-  short_description: "从技术报告设计动机图和框架图，复核参考画法并交付可编辑的论文配图"
-  default_prompt: "请用 $lab-paper-figure 阅读我的技术报告，复核 20 篇参考图，按论文栏宽设计 Intro 图和方法框架图，交付可编辑 PPTX、预览及借鉴说明。"
+  short_description: "仅凭技术报告绘制紧凑的论文动机图和框架图，校验画风与印刷字号，交付可编辑 PPT"
+  default_prompt: "请用 $lab-paper-figure 根据技术报告和内置样图设计 Intro 与框架图，复核 20 篇参考图，按论文栏宽检查画风，交付可编辑 PPTX、预览和借鉴说明。"

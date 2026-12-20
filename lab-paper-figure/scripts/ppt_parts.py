@@ -100,7 +100,7 @@ def load(path):
 
 
 def relations(files, part):
-    return {l.get("Id"): resolve(part, l.get("Target")) for l in ET.fromstring(files[relname(part)])}
+    return {link.get("Id"): resolve(part, link.get("Target")) for link in ET.fromstring(files[relname(part)])}
 
 
 def xy(node, x="x", y="y"):
