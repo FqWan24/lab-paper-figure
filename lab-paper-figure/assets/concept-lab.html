@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>论文里的核心概念怎么画</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f5f2;
+        color: #192c33;
+        font:
+          15px/1.64 "Microsoft YaHei",
+          "PingFang SC",
+          sans-serif;
+      }
+      main {
+        max-width: 1370px;
+        margin: auto;
+        padding: 20px 3.4vw;
+      }
+      header,
+      .actions,
+      nav,
+      .control,
+      .between,
+      .modes {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+      .between,
+      header,
+      .control {
+        justify-content: space-between;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 26px;
+        letter-spacing: 0.02em;
+      }
+      header small {
+        color: #537168;
+        letter-spacing: 0.1em;
+        font-family: Georgia;
+        font-weight: bold;
+      }
+      button,
+      a {
+        font: inherit;
+        color: #0e6459;
+      }
+      button {
+        border: 0;
+        background: transparent;
+        padding: 5px 11px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #dfebe5;
+      }
+      a {
+        text-underline-offset: 4px;
+      }
+      nav {
+        margin: 13px 0 18px;
+        border-block: 1px solid #c3cfcc;
+        gap: 23px;
+      }
+      nav button {
+        padding: 10px 3px;
+        border-bottom: 3px solid transparent;
+        color: #35484d;
+        border-radius: 0;
+      }
+      nav b {
+        font: italic 16px Georgia;
+        margin-right: 7px;
+      }
+      nav [aria-pressed="true"] {
+        border-color: #157369;
+        color: #005e54;
+        font-weight: 700;
+      }
+      #export {
+        color: white;
+        background: #125c54;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 2.6fr) minmax(265px, 1fr);
+        gap: 28px;
+      }
+      h2 {
+        font-size: 21px;
+        line-height: 1.5;
+      }
+      .control {
+        padding: 10px 14px;
+        background: #edf3f0;
+        border-top: 1px solid #d0ddda;
+        font-size: 14px;
+      }
+      .control label {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+      input {
+        accent-color: #0a6a60;
+      }
+      input[type="range"] {
+        width: clamp(110px, 16vw, 215px);
+        cursor: ew-resize;
+      }
+      .stage {
+        background: white;
+        border: 1px solid #ccd7d3;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      #viz {
+        padding: 8px;
+      }
+      #viz svg {
+        width: 100%;
+        display: block;
+      }
+      .modes {
+        gap: 4px;
+        margin: 0 0 4px;
+      }
+      .modes button {
+        font-size: 13px;
+        border: 1px solid #c2cecb;
+        padding: 3px 10px;
+      }
+      .modes [aria-pressed="true"] {
+        color: #064b44;
+        background: #dfede7;
+        border-color: #9cbfb5;
+      }
+      .plate {
+        margin-bottom: 10px;
+      }
+      .desc h3 {
+        font-size: 16px;
+        color: #145f55;
+        margin-bottom: 3px;
+      }
+      .desc > div + div {
+        border-top: 1px solid #cdd6d4;
+        margin-top: 12px;
+        padding-top: 12px;
+      }
+      .desc div:last-child h3 {
+        color: #914420;
+      }
+      .legend {
+        font-size: 13px;
+        color: #516066;
+        margin-top: 8px;
+      }
+      .refs {
+        border-top: 1px solid #c6d0cc;
+        margin-top: 17px;
+        padding-top: 12px;
+      }
+      .refs h3 {
+        font-size: 17px;
+      }
+      .links,
+      .small {
+        font-size: 13px;
+      }
+      .samples {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-top: 11px;
+      }
+      .sample {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+        align-items: start;
+        min-width: 0;
+      }
+      .sample h4 {
+        font-size: 15px;
+        line-height: 1.4;
+      }
+      .sample p {
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .sample .links {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+      }
+      .tag {
+        font-weight: normal;
+        font-size: 12px;
+        color: #5c6e71;
+        display: block;
+        margin-bottom: 2px;
+      }
+      footer {
+        margin-top: 20px;
+        border-top: 1px solid #d1dad6;
+        padding-top: 9px;
+        color: #516369;
+        font-size: 12px;
+      }
+      .entry {
+        border-bottom: 1px solid #ccd5d2;
+        padding: 16px 0;
+      }
+      .entry h4 {
+        font-size: 16px;
+      }
+      .entry .small {
+        color: #58696e;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .tag,
+      .small {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 1000px) {
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 14px;
+        }
+        .desc {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+        }
+        .desc > div + div {
+          padding: 0;
+          margin: 0;
+          border: 0;
+        }
+        .sample {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        nav {
+          gap: 6px;
+        }
+        nav button {
+          font-size: 14px;
+        }
+        .desc p {
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 670px) {
+        main {
+          padding: 12px 4vw;
+        }
+        h1 {
+          font-size: 21px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        nav {
+          gap: 0 12px;
+          padding: 3px 0;
+          margin: 11px 0;
+        }
+        nav button {
+          padding: 4px 2px;
+        }
+        nav b {
+          font-size: 12px;
+          margin-right: 4px;
+        }
+        header small {
+          display: none;
+        }
+        .control {
+          padding: 7px;
+        }
+        .desc {
+          display: block;
+        }
+        .desc > div + div {
+          margin-top: 8px;
+        }
+        .desc h3 {
+          font-size: 14px;
+        }
+        .samples,
+        .entry .sample {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .sample #viz {
+          padding: 3px;
+          overflow: auto;
+        }
+        #viz svg {
+          min-width: 515px;
+        }
+        .actions button {
+          font-size: 13px;
+        }
+        .between {
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>LAB PAPER FIGURE</small>
+          <h1>论文里的核心概念怎么画</h1>
+        </div>
+        <div class="actions">
+          <button id="browse">查看 11 处参考</button><button id="export">导出当前 SVG</button>
+        </div>
+      </header>
+      <nav aria-label="机制"></nav>
+      <div id="design">
+        <div class="between plate">
+          <h2 id="headline"></h2>
+          <div class="modes"></div>
+        </div>
+        <div class="hero">
+          <div>
+            <div class="stage">
+              <div id="viz"></div>
+              <div class="control">
+                <label><span id="knob"></span><input id="range" type="range" /><b id="value"></b></label
+                ><label><input id="hide" type="checkbox" /> 隐去文字</label
+                ><button id="reset">复位</button>
+              </div>
+            </div>
+            <p class="legend" id="legend"></p>
+          </div>
+          <aside class="desc">
+            <div>
+              <h3>画面靠什么讲清楚</h3>
+              <p></p>
+            </div>
+            <div>
+              <h3>缩进论文时怎么取舍</h3>
+              <p></p>
+            </div>
+            <div>
+              <h3>最容易画错的地方</h3>
+              <p></p>
+            </div>
+          </aside>
+        </div>
+        <div class="refs">
+          <div class="between">
+            <h3>可以对照哪些画法</h3>
+            <span class="small" id="how"></span>
+          </div>
+          <div class="samples"></div>
+        </div>
+      </div>
+      <div id="catalog" hidden>
+        <h2>按局部画法找参考</h2>
+        <p class="legend">
+          按图中实际可见的关系记录。每条均附论文、图库与可用的 PPT 入口。图库收录不代表已正式录用，PPT
+          的可编辑程度以原文件为准。
+        </p>
+        <div id="entries"></div>
+      </div>
+      <footer>
+        交互示意均为重新构图的矢量对象。点位、强度和分数仅用来说明机制，不代表论文实验。外链中的图稿归各自权利人所有。导出文件只含当前示意。
+      </footer>
+    </main>
+
+    <script>
+      const q = (s) => document.querySelector(s),
+        qa = (s) => [...document.querySelectorAll(s)];
+      const refs = [
+        {
+          seen: "横放与竖立的特征网格在同一条边相接，局部直角说明关系，三种视图复用同一画法。",
+          limit: "先确认谁与谁正交。借网格朝向，不能直接声称两组参数彼此正交。",
+          name: "用网格面的朝向表达正交",
+          title:
+            "Theory-Driven Label-Specific Representation for Incomplete Multi-View Multi-Label Learning",
+          gallery: "https://topconf-paper-figure-gallery.cn/#f=neurips2025-3195-fig1",
+          paper: "https://openreview.net/forum?id=0Az25lvdT2",
+          ppt: "https://topconf-paper-figure-gallery.cn/ppt-download-v1/neurips2025-3195-fig1.pptx",
+          lab: "例 01 · Theory-Driven Label-Specific Representation for Incomp",
+        },
+        {
+          seen: "旧空间占位固定，虚线展开剩余部分。提炼出的蓝色窄片又在原位置出现。",
+          limit: "适合说明容量或基的变化。面积有定量含义时依据实际维数分配。",
+          name: "把剩余空间展开，再回到原位",
+          title: "Continuous Subspace Optimization for Continual Learning",
+          gallery: "https://topconf-paper-figure-gallery.cn/#f=neurips2025-1960",
+          paper: "https://arxiv.org/abs/2505.11816",
+          ppt: "https://topconf-paper-figure-gallery.cn/ppt-download-v1/neurips2025-1960.pptx",
+          lab: "例 02 · Continuous Subspace Optimization for Continual Learnin",
+        },
+        {
+          seen: "两个被点名的行分别出现在查询和键里，交点定位到一个分数，再回到值矩阵同一行。",
+          limit: "点明行列各是谁。加权聚合中被高亮的单个贡献仍是总和的一部分。",
+          name: "沿行和列定位一个分数",
+          title: "Mixture of Experts Meets Prompt-Based Continual Learning",
+          gallery: "https://topconf-paper-figure-gallery.cn/#f=neurips2024-3592",
+          paper:
+            "https://proceedings.neurips.cc/paper_files/paper/2024/hash/d78d68cae595fabadd187b583ee8708e-Abstract-Conference.html",
+          ppt: "https://topconf-paper-figure-gallery.cn/ppt-download-v1/neurips2024-3592.pptx",
+          lab: "例 03 · Mixture of Experts Meets Prompt-Based Continual Learni",
+        },
+        {
+          seen: "点群在两幅小图里保持原位，三岔边界张开角度发生变化，读者可以比较哪一批点改了归属。",
+          limit: "重训分类器未必有可视化的二维边界。只有预测证据时，改用同类别的前后得分。",
+          name: "固定点群，观察边界怎样改变",
+          title: "Visual-Augmented Dynamic Semantic Prototype for Generative Zero-Shot Learning",
+          gallery:
+            "https://topconf-paper-figure-gallery.cn/#f=cvpr2024-Hou_Visual-Augmented_Dynamic_Semantic_Prototype_for_Generative_Zero-Shot_Learning_CVPR_2024_paper",
+          paper:
+            "https://openaccess.thecvf.com/content/CVPR2024/html/Hou_Visual-Augmented_Dynamic_Semantic_Prototype_for_Generative_Zero-Shot_Learning_CVPR_2024_paper.html",
+          ppt: "https://topconf-paper-figure-gallery.cn/ppt-download-v1/cvpr2024-Hou_Visual-Augmented_Dynamic_Semantic_Prototype_for_Generative_Zero-Shot_Learning_CVPR_2024_paper.pptx",
+          lab: "例 04 · Visual-Augmented Dynamic Semantic Prototype for Genera",
+        },
+        {
+          seen: "小圆表示样本，深色方块表示原型，颜色再落到分配矩阵对应的列。",
+          limit: "一类多中心需有方法依据，若是软分配，硬边界可能误导。",
+          name: "用形状区分样本与原型",
+          title: "Learning with Mixture of Prototypes for Out-of-Distribution Detection",
+          gallery: "https://topconf-paper-figure-gallery.cn/#f=iclr2024-0581",
+          paper: "https://openreview.net/forum?id=uNkKaD3MCs",
+          ppt: "https://topconf-paper-figure-gallery.cn/ppt-download-v1/iclr2024-0581.pptx",
+          lab: "例 05 · Learning with Mixture of Prototypes for Out-of-Distrib",
+        },
+        {
+          seen: "两个坐标网格上，同色三角形的顶点关系帮助读者寻找跨空间的对应物。",
+          limit: "只保留报告支持的配对。分开作图的坐标不能直接拿像素距离比较漂移。",
+          name: "在两个空间里保持类别身份",
+          title: "Multimodal Aligned Semantic Knowledge for Unpaired Image-text Matching",
+          gallery: "https://topconf-paper-figure-gallery.cn/#f=iclr2026-0118-fig2",
+          paper: "https://openreview.net/forum?id=d3CISVVO6v",
+          ppt: "https://topconf-paper-figure-gallery.cn/ppt-download-v1/iclr2026-0118-fig2.pptx",
+          lab: "例 06 · Multimodal Aligned Semantic Knowledge for Unpaired Ima",
+        },
+        {
+          seen: "行与行使用相同槽位，位置不变，实色和灰色区分哪些槽位可更新。",
+          limit: "冻结、未被读取、未选中分别编码。候选间对比不能误画成时间顺序。",
+          name: "固定槽位，比较参数状态",
+          title:
+            "Hierarchical Decomposition of Prompt-Based Continual Learning: Rethinking Obscured Sub-optimality",
+          gallery: "https://topconf-paper-figure-gallery.cn/#f=neurips2023-2164",
+          paper:
+            "https://proceedings.neurips.cc/paper_files/paper/2023/hash/d9f8b5abc8e0926539ecbb492af7b2f1-Abstract-Conference.html",
+          ppt: "https://topconf-paper-figure-gallery.cn/ppt-download-v1/neurips2023-2164.pptx",
+          lab: "例 07 · Hierarchical Decomposition of Prompt-Based Continual L",
+        },
+        {
+          seen: "查询车与检索车上标注对应局部，分数与案例同序排列，可回看哪处差异影响首选。",
+          limit: "只有局部证据时才框定具体区域，不凭类名想象模型注意位置。",
+          name: "在查询与检索结果中复现局部",
+          title: "RA-TTA: Retrieval-Augmented Test-Time Adaptation for Vision-Language Models",
+          gallery: "https://topconf-paper-figure-gallery.cn/#f=iclr2025-1615",
+          paper: "https://openreview.net/forum?id=V3zobHnS61",
+          ppt: "https://topconf-paper-figure-gallery.cn/ppt-download-v1/iclr2025-1615.pptx",
+          lab: "例 08 · RA-TTA",
+        },
+        {
+          seen: "各因子沿立方体不同方向摆放，虚框保留旧体积，新项以另一种颜色出现。",
+          limit: "沿轴扩展、低秩相乘、参数相加不能用同一种拼接来表示。",
+          name: "用旧轮廓交代新增部分",
+          title:
+            "Online Functional Tensor Decomposition via Continual Learning for Streaming Data Completion",
+          gallery: "https://topconf-paper-figure-gallery.cn/#f=neurips2025-3115-fig1",
+          paper: "https://openreview.net/forum?id=RPuTB28HsK",
+          ppt: "https://topconf-paper-figure-gallery.cn/ppt-download-v1/neurips2025-3115-fig1.pptx",
+          lab: "例 09 · Online Functional Tensor Decomposition via Continual L",
+        },
+        {
+          gallery: "https://topconf-paper-figure-gallery.cn/#f=neurips2026-arxiv261033215-fig2",
+          name: "用原始位置核对高分项",
+          title: "Vision Token Pruning via Query-Vision Interaction Decomposition",
+          ppt: "https://topconf-paper-figure-gallery.cn/ppt-download-v1/neurips2026-arxiv261033215-fig2.pptx",
+          paper: "https://neurips.cc/virtual/2026/poster/152195",
+          seen: "分数柱按 v1 到 v9 的原序排列。v2、v5、v6 在右侧网格中也用绿色标出，能逐个查回原位置。",
+          limit: "只借编号、颜色和位置的对应关系。原图没有固定阈值线，输出是否保序需另查算法。",
+          lab: "例 10 · Vision Token Pruning via Query-Vision Interaction Deco",
+        },
+        {
+          gallery: "https://topconf-paper-figure-gallery.cn/#f=neurips2026-arxiv261017530-fig3",
+          name: "把分数排名接到保留序列",
+          title: "TwinPrune: Density-Aware Two-Phase Token Pruning for Vision-Language Models",
+          ppt: "https://topconf-paper-figure-gallery.cn/ppt-download-v1/neurips2026-arxiv261017530-fig3.pptx",
+          paper: "https://neurips.cc/virtual/2026/poster/151130",
+          seen: "右下角的视觉 KV 网格接到降序分数柱，橙色前段接到保留的短序列，灰色尾段示意淘汰。",
+          limit:
+            "区分 top-k、固定阈值和保留原位置编码。分数降序只解释选择依据，不能据此认定输出也按分数重排。",
+          lab: "例 11 · TwinPrune",
+        },
+      ];
+      const ink = "#172735",
+        blue = "#19699a",
+        sky = "#aed9f1",
+        orange = "#bd511a",
+        peach = "#ffd09d",
+        jade = "#16816a",
+        mint = "#b9e4cd",
+        purple = "#70509e",
+        violet = "#d9c9f1",
+        grey = "#758796",
+        pale = "#e6edf2",
+        red = "#b43136",
+        white = "#ffffff";
+      let tab = 0,
+        mode = 0,
+        v = 0,
+        buf = "",
+        hidden = false;
+      function el(t, a, child = "") {
+        buf +=
+          "<" +
+          t +
+          " " +
+          Object.entries(a)
+            .map(([k, val]) => k + '="' + val + '"')
+            .join(" ") +
+          ">" +
+          child +
+          "</" +
+          t +
+          ">";
+      }
+      function line(x, y, X, Y, c = ink, w = 2, d = "") {
+        el("line", {
+          x1: x,
+          y1: y,
+          x2: X,
+          y2: Y,
+          stroke: c,
+          "stroke-width": w,
+          ...(d ? { "stroke-dasharray": d } : {}),
+        });
+      }
+      function path(d, f, c = "none", w = 1, extra = {}) {
+        el("path", { d, fill: f, stroke: c, "stroke-width": w, ...extra });
+      }
+      function poly(p, f, c = "none", w = 1, extra = {}) {
+        path("M" + p.join(" L") + " Z", f, c, w, extra);
+      }
+      function box(x, y, w, h, f, c = "none", s = 1, r = 0) {
+        el("rect", { x, y, width: w, height: h, fill: f, stroke: c, "stroke-width": s, rx: r });
+      }
+      function dot(x, y, r, c, s = "none", w = 1) {
+        el("circle", { cx: x, cy: y, r, fill: c, stroke: s, "stroke-width": w });
+      }
+      function ellipse(x, y, rx, ry, a, f, c, w = 1, d = "") {
+        el("ellipse", {
+          cx: x,
+          cy: y,
+          rx,
+          ry,
+          transform: "rotate(" + a + " " + x + " " + y + ")",
+          fill: f,
+          stroke: c,
+          "stroke-width": w,
+          ...(d ? { "stroke-dasharray": d } : {}),
+        });
+      }
+      function txt(x, y, t, s = 21, c = ink, b = 1, it = 0, anchor = "middle") {
+        if (!hidden)
+          el(
+            "text",
+            {
+              x,
+              y,
+              "text-anchor": anchor,
+              "font-size": s,
+              fill: c,
+              "font-family": "Times New Roman, Times, serif",
+              "font-style": it ? "italic" : "normal",
+              "font-weight": b ? 700 : 400,
+            },
+            t,
+          );
+      }
+      function group(id) {
+        buf += '<g id="' + id + '">';
+      }
+      function end() {
+        buf += "</g>";
+      }
+      function arrow(x, y, X, Y, c = ink, w = 3, h = 10) {
+        let a = Math.atan2(Y - y, X - x),
+          dx = h * Math.cos(a),
+          dy = h * Math.sin(a);
+        line(x, y, X - dx * 0.8, Y - dy * 0.8, c, w);
+        poly(
+          [
+            [X, Y],
+            [X - dx - dy * 0.43, Y - dy + dx * 0.43],
+            [X - dx + dy * 0.43, Y - dy - dx * 0.43],
+          ],
+          c,
+          c,
+        );
+      }
+      function bracket(x, y, w, h, c = ink) {
+        for (let j = 0; j < 2; j++) {
+          let X = x + w * j;
+          path(
+            "M" + (X + (j ? -7 : 7)) + "," + y + "H" + X + "v" + h + "h" + (j ? -7 : 7),
+            "none",
+            c,
+            2,
+          );
+        }
+      }
+
+      function grid(o, u, w, m, n, fc, ec, lc) {
+        const pt = (x, y) => [o[0] + u[0] * x + w[0] * y, o[1] + u[1] * x + w[1] * y];
+        poly([o, pt(1, 0), pt(1, 1), pt(0, 1)], fc, ec, 1.8);
+        for (let i = 1; i < m; i++) line(...pt(i / m, 0), ...pt(i / m, 1), lc, 1);
+        for (let j = 1; j < n; j++) line(...pt(0, j / n), ...pt(1, j / n), lc, 1);
+      }
+      function ortho() {
+        const on = mode !== 2;
+        if (mode === 0) {
+          group("Pointwise-projection");
+          grid([18, 260], [303, 0], [89, -112], 9, 6, "#e5f4fc", blue, "#a0c5d9");
+          const feet = [
+              [89, 233],
+              [177, 165],
+              [344, 192],
+              [241, 242],
+            ],
+            heights = [108, 153, 132, 86].map((h) => h * (0.51 + v / 235));
+          const tips = feet.map(([x, y], i) => [x, y - heights[i]]);
+          poly(feet, "#99cce9", blue, 2.2, { opacity: 0.95 });
+          for (let i = 0; i < 4; i++) {
+            let j = (i + 1) % 4;
+            poly([feet[i], feet[j], tips[j], tips[i]], i < 2 ? "#fcce99" : "#ffdba9", "none", 1, {
+              opacity: i < 2 ? 0.17 : 0.26,
+            });
+            for (let k = 1; k < 6; k++) {
+              const [x, y] = feet[i],
+                [X, Y] = feet[j],
+                x1 = x + ((X - x) * k) / 6,
+                y1 = y + ((Y - y) * k) / 6;
+              line(
+                x1,
+                y1,
+                x1,
+                y1 - heights[i] - ((heights[j] - heights[i]) * k) / 6,
+                "#da9b67",
+                0.9,
+                "3 4",
+              );
+            }
+          }
+          poly(tips, "#ffe4be", "#a2491f", 2.4);
+          line(...tips[0], ...tips[2], "#cf8b53", 1.2, "3 4");
+          for (let i of [1, 2, 0, 3]) {
+            let [x, y] = feet[i],
+              b = tips[i][1];
+            if (i === 2) {
+              box(x - 5, b, 10, y - b, "url(#stripe)", orange, 1.8);
+              path("M344 177H329V192", "none", ink, 2.1);
+              line(344, 192, 308, 192, blue, 2.1);
+            } else line(x, b, x, y, orange, 2.2, "6 4");
+            dot(x, y, 6.7, blue, white, 2);
+            dot(x, b, 6.8, orange, white, 2);
+          }
+          txt(153, tips[1][1] + 5, "g₂", 22, ink, 1, 1);
+          txt(64, tips[0][1] - 1, "g₁", 22, ink, 1, 1);
+          txt(363, tips[2][1] - 12, "g₃", 22, ink, 1, 1);
+          txt(271, tips[3][1] + 20, "g₄", 22, ink, 1, 1);
+          txt(372, 167, "r₃", 23, orange, 1, 1);
+          txt(309, 242, "Πg₃", 22, blue, 1, 1);
+          txt(180, 287, "Subspace S", 21, blue);
+          let mid = (192 + tips[2][1]) / 2;
+          line(351, mid, 416, mid, orange, 2, "4 4");
+          path("M416 " + mid + "V76H451", "none", orange, 2);
+          dot(451, 76, 4, orange);
+          line(353, 192, 416, 192, blue, 2, "4 4");
+          path("M416 192V222H451", "none", blue, 2);
+          dot(451, 222, 4, blue);
+          end();
+        } else if (mode !== 1) {
+          group("Projected-subspace");
+          let h = 56 + v * 1.15,
+            p = 313,
+            g = 208 - h;
+          grid([20, 260], [288, 0], [88, -104], 8, 6, "#dceffa", blue, "#9ac5db");
+          poly(
+            [
+              [62, 250],
+              [254, 250],
+              [309, 185],
+              [117, 185],
+            ],
+            "#c1deee",
+            "none",
+            1,
+            { opacity: 0.42 },
+          );
+          grid(
+            [100, 208],
+            [213, 0],
+            [0, -h],
+            6,
+            4,
+            on ? "#ffeddb" : "#f1f1ed",
+            on ? "#c58247" : grey,
+            on ? "#efcaa1" : "#d6d7cf",
+          );
+          poly(
+            [
+              [100, 208],
+              [p, 208],
+              [p, g],
+            ],
+            on ? "#ffdab0" : "#dce1e2",
+            "none",
+            1,
+            { opacity: 0.66 },
+          );
+          poly(
+            [
+              [100, 208],
+              [313, 208],
+              [306, 216],
+              [93, 216],
+            ],
+            "#78b5da",
+            blue,
+            1,
+          );
+          line(100, 208, 313, 208, blue, 5);
+          if (on) {
+            box(310, g, 11, h, "url(#stripe)", orange, 1.5);
+            dot(316, g, 4.8, orange);
+          } else {
+            line(p, g, p, 208, grey, 4, "8 5");
+            line(p - 9, g + 22, p + 9, g + 40, red, 4);
+            line(p + 9, g + 22, p - 9, g + 40, red, 4);
+          }
+          path("M294 208V189H313", "none", ink, 2.6);
+          arrow(100, 208, 313, g, ink, 4, 14);
+          dot(100, 208, 5, ink);
+          dot(p, 208, 6, blue, white, 2);
+          txt(186, 208 - h * 0.48 - 14, "g", 29, ink, 1, 1);
+          txt(213, 236, "Πg", 24, blue, 1, 1);
+          txt(346, 205 - h * 0.54, "r", 26, on ? orange : grey, 1, 1);
+          txt(165, 287, "Subspace S", 21, blue);
+          end();
+          group("Destinations");
+          line(326, 208 - h * 0.75, 416, 208 - h * 0.75, on ? orange : grey, 2, "5 4");
+          path("M416 " + (208 - h * 0.75) + " V76 H451", "none", on ? orange : grey, 2);
+          dot(451, 76, 4, on ? orange : grey);
+          line(320, 209, 416, 209, blue, 2, "5 4");
+          path("M416 209V222H451", "none", blue, 2);
+          dot(451, 222, 4, blue);
+          end();
+        } else {
+          group("Basis-coordinates");
+          txt(207, 29, "Gradient in an orthonormal basis", 22);
+          let vals = [0.69, -0.4, 0.88, 0.48, -0.66, v / 100, (-0.46 * v) / 100, (0.87 * v) / 100];
+          for (let i = 0; i < 8; i++) {
+            let x = 45 + i * 42 + (i > 4 ? 13 : 0),
+              c = i < 5 ? blue : orange,
+              shade = i < 5 ? sky : peach,
+              h = vals[i] * 64;
+            box(x, 48, 33, 126, i < 5 ? "#edf6fc" : "#fff3e7");
+            box(x, 113 - Math.max(0, h), 33, Math.abs(h), i < 5 ? shade : "url(#stripe)", c, 1.7);
+            txt(x + 16, 196, "q" + "₁₂₃₄₅₆₇₈"[i], 18, c, 1, 1);
+            box(x, 258, 33, 27, i < 5 ? sky : "#f5f6f6", i < 5 ? blue : "#cbd3d7", 1);
+            box(x, 220, 33, 27, i >= 5 ? "url(#stripe)" : "#f5f6f6", i >= 5 ? orange : "#cbd3d7", 1);
+          }
+          line(32, 113, 401, 113, ink, 1.8);
+          line(255, 42, 255, 293, grey, 1.6, "4 4");
+          txt(22, 278, "Πg", 17, blue, 1, 1);
+          txt(21, 240, "r", 22, orange, 1, 1);
+          end();
+        }
+        group("Components");
+        const term = mode === 0 ? "g₃" : "g";
+        const residual = mode === 0 ? "r₃" : "r";
+        txt(622, 57, on ? "Orthogonal residual" : "Residual discarded", 24, on ? orange : grey);
+        txt(622, 99, residual + " = " + term + " − Π" + term, 29, on ? ink : grey, 1, 1);
+        if (!on) line(532, 90, 712, 90, red, 3);
+        line(489, 146, 768, 146, "#ccd8db", 1.4);
+        txt(622, 200, "Projection onto S", 24, blue);
+        txt(622, 242, "Π" + term + " ∈ S", 29, ink, 1, 1);
+        end();
+      }
+
+      function cloud(x, y, c, light, a, solid, dx = 1) {
+        ellipse(x, y, 46 * dx, 27, a, light, c, 1.45, solid ? "" : "5 4");
+        ellipse(x, y, 31 * dx, 17, a, "none", c, 1.1);
+        const pts = [
+          [-0.74, 0],
+          [-0.53, -0.48],
+          [-0.28, 0.64],
+          [-0.13, -0.38],
+          [0.12, 0.41],
+          [0.33, -0.58],
+          [0.49, 0.29],
+          [0.76, -0.19],
+          [0.55, -0.08],
+          [-0.42, 0.18],
+        ];
+        pts.forEach(([p, t], i) => {
+          let u = p * 42 * dx,
+            w = t * 24,
+            b = (a * Math.PI) / 180;
+          dot(
+            x + u * Math.cos(b) - w * Math.sin(b),
+            y + u * Math.sin(b) + w * Math.cos(b),
+            i % 3 === 0 ? 3.4 : 2.8,
+            c,
+            white,
+            0.55,
+          );
+        });
+        dot(x, y, 6.1, solid ? c : white, solid ? white : c, 2.1);
+      }
+      function drift() {
+        let a = v / 100,
+          dx = -56 + 148 * a,
+          dy = -98 + 65 * a;
+        group("Native-prototypes");
+        txt(147, 26, "Observed shifts", 23);
+        for (let j = 0; j < 2; j++) {
+          let x, y, X, Y;
+          let c = j ? jade : blue,
+            b = j ? "#ddf4e9" : "#e1f1fc";
+          if (j) {
+            x = 208;
+            X = 152;
+            y = 253;
+            Y = 155;
+          } else {
+            x = 58;
+            X = 150;
+            y = 112;
+            Y = 79;
+          }
+          cloud(x, y, c, b, j ? 16 : -18, false, 0.88);
+          cloud(X, Y, c, b, j ? -22 : 14, true, 0.88);
+          arrow(x, y, X, Y, c, 3, 12);
+          txt(x + (j ? 27 : -10), y + (j ? 38 : 46), j ? "μ₂" : "μ₁", 22, c, 1, 1);
+          txt(X + (j ? 57 : 53), Y + (j ? 9 : 6), j ? "μ̂₂" : "μ̂₁", 22, c, 1, 1);
+          txt(j ? 153 : 96, j ? 222 : 72, j ? "δ₂" : "δ₁", 22, c, 1, 1);
+        }
+        end();
+        group("Shared-space-weights");
+        line(283, 13, 283, 287, "#b9c6cc", 1.8, "5 5");
+        txt(386, 26, "Weights", 23);
+        txt(386, 66, "Mixing ratio", 19, ink, 0);
+        let w1 = 151 * a;
+        box(311, 94, 151, 47, "#e3f1f1", ink, 1.5);
+        box(311, 94, w1, 47, sky, blue, 1.6);
+        box(311 + w1, 94, 151 - w1, 47, mint, jade, 1.6);
+        txt(386, 176, "α₁ = " + a.toFixed(2), 22, blue, 1, 1);
+        txt(386, 210, "α₂ = " + (1 - a).toFixed(2), 22, jade, 1, 1);
+        txt(386, 264, "α₁ + α₂ = 1", 19, ink, 0, 1);
+        end();
+        group("Virtual-prototype");
+        line(488, 13, 488, 287, "#b9c6cc", 1.8, "5 5");
+        txt(653, 26, "Transferred drift", 23);
+        let x = 633,
+          y = 205,
+          X = x + dx,
+          Y = y + dy;
+        poly(
+          [
+            [x, y],
+            [x - 56, y - 98],
+            [x + 92, y - 33],
+          ],
+          "#f0f2fb",
+        );
+        line(x - 56, y - 98, x + 92, y - 33, purple, 2.3, "5 5");
+        line(x, y, x - 56, y - 98, jade, 2, "4 4");
+        line(x, y, x + 92, y - 33, blue, 2, "4 4");
+        dot(x - 56, y - 98, 5, jade);
+        dot(x + 92, y - 33, 5, blue);
+        txt(x - 65, 87, "δ₂", 22, jade, 1, 1);
+        txt(x + 114, 186, "δ₁", 22, blue, 1, 1);
+        cloud(x, y, purple, "#f1eafa", 17, false, 0.93);
+        cloud(X, Y, orange, "#fff1d9", -19, false, 1);
+        arrow(x, y, X, Y, ink, 3.4, 12);
+        dot(x, y, 6, purple, white, 1.8);
+        poly(
+          [
+            [X, Y - 8],
+            [X + 8, Y],
+            [X, Y + 8],
+            [X - 8, Y],
+          ],
+          orange,
+          white,
+          1.7,
+        );
+        txt(x - 55, y + 31, "μ", 23, purple, 1, 1);
+        txt(X + 28, Y - 38, "μ′", 22, orange, 1, 1);
+        txt(651, 282, "μ′ = μ + α₁δ₁ + α₂δ₂", 24, ink, 1, 1);
+        end();
+      }
+      function filtering() {
+        let a = [0.29, 0.68, 0.51, 0.24, 0.84, 0.62, 0.39, 0.74, 0.13, 0.47],
+          cut = v / 100,
+          keep = a.map((p, i) => (p > cut ? i : -1)).filter((k) => k >= 0);
+        group("Evidence");
+        txt(83, 43, "Score", 21);
+        txt(83, 159, "Input", 21);
+        txt(83, 262, "Kept", 21);
+        const X = (i) => 184 + 64 * i,
+          T = (j) => 184 + 32 * (a.length - keep.length) + 64 * j,
+          base = 115;
+        keep.forEach((i, j) => {
+          let x = X(i),
+            u = T(j),
+            W = 21;
+          path(
+            "M" +
+              (x - W) +
+              " 174 C" +
+              (x - W) +
+              " 206 " +
+              (u - W) +
+              " 207 " +
+              (u - W) +
+              " 241 H" +
+              (u + W) +
+              " C" +
+              (u + W) +
+              " 207 " +
+              (x + W) +
+              " 206 " +
+              (x + W) +
+              " 174 Z",
+            i % 2 ? "#d2e8f6" : "#c6e8df",
+          );
+        });
+        a.forEach((p, i) => {
+          let x = X(i),
+            active = p > cut,
+            c = active ? (i % 2 ? blue : jade) : grey,
+            b = active ? (i % 2 ? sky : mint) : "#f2f3f3";
+          box(x - 14, base - 108 * p, 28, 108 * p, b, c, 1.8, 1.5);
+          box(x - 23, 135, 46, 41, active ? b : "url(#muted)", c, 2, 4);
+          txt(x, 163, "x" + (i == 9 ? "₁₀" : "₁₂₃₄₅₆₇₈₉"[i]), 21, active ? ink : grey, 1, 1);
+        });
+        line(146, base, 798, base, ink, 2);
+        line(144, base - 108 * cut, 798, base - 108 * cut, red, 2.7, "8 5");
+        txt(133, base - 108 * cut + 6, "τ", 23, red, 1, 1);
+        end();
+        group("Surviving-tokens");
+        keep.forEach((i, j) => {
+          box(T(j) - 23, 239, 46, 41, i % 2 ? sky : mint, i % 2 ? blue : jade, 2, 4);
+          txt(T(j), 267, "x" + (i == 9 ? "₁₀" : "₁₂₃₄₅₆₇₈₉"[i]), 21, ink, 1, 1);
+        });
+        bracket(T(0) - 32, 234, 64 * keep.length, 51);
+        end();
+      }
+      function mix(c, t) {
+        return (
+          "#" +
+          c
+            .slice(1)
+            .match(/../g)
+            .map((p) =>
+              Math.round(255 - (255 - parseInt(p, 16)) * t)
+                .toString(16)
+                .padStart(2, "0"),
+            )
+            .join("")
+        );
+      }
+      function attention() {
+        let A = [
+          [0.15, 0.31, 0.13, 0.24, 0.17],
+          [0.06, 0.14, 0.45, 0.11, 0.24],
+          [0.25, 0.11, 0.11, 0.24, 0.29],
+          [0.23, 0.09, 0.13, 0.43, 0.12],
+        ];
+        const V = [
+          [0.16, 0.83, 0.25, 0.32],
+          [0.92, 0.55, 0.33, 0.59],
+          [0.66, 0.29, 0.91, 0.41],
+          [0.42, 0.72, 0.16, 0.87],
+          [0.17, 0.38, 0.72, 0.52],
+        ];
+        let r = 1,
+          j = v - 1;
+        group("Query-and-keys");
+        txt(157, 89, "Q", 25, blue, 1, 1);
+        txt(385, 32, "Kᵀ", 24, jade, 1, 1);
+        let x = 280,
+          y = 112,
+          w = 42,
+          h = 35;
+        for (let a = 0; a < 4; a++) {
+          for (let b = 0; b < 4; b++)
+            box(
+              80 + 35 * b,
+              y + a * h,
+              35,
+              h,
+              mix(
+                a === r ? blue : grey,
+                a === r ? 0.34 + ((a + b) % 3) * 0.12 : 0.08 + ((a + b) % 4) * 0.055,
+              ),
+              a === r ? blue : "#98a8b4",
+              1,
+            );
+          txt(49, y + h * a + 25, "q" + "₁₂₃₄"[a], 21, a === r ? blue : grey, 1, 1);
+        }
+        for (let b = 0; b < 5; b++) {
+          box(x + b * w, 46, w, 42, b === j ? mint : "#f2f5f5", b === j ? jade : "#9bafb1", 1.5);
+          txt(x + (b + 0.5) * w, 73, "k" + "₁₂₃₄₅"[b], 21, b === j ? jade : grey, 1, 1);
+        }
+        end();
+        group("Normalised-attention");
+        for (let a = 0; a < 4; a++)
+          for (let b = 0; b < 5; b++)
+            box(x + b * w, y + a * h, w, h, mix(purple, A[a][b] * 1.85), white, 1.6);
+        box(80, y + r * h, 140, h, "none", blue, 3);
+        line(220, y + 1.5 * h, x, y + 1.5 * h, blue, 2, "4 4");
+        box(x, y + r * h, w * 5, h, "none", blue, 3);
+        box(x + j * w, 46, w, 42, "none", jade, 3);
+        line(x + (j + 0.5) * w, 88, x + (j + 0.5) * w, y, jade, 2, "4 4");
+        box(x + j * w, y, w, 4 * h, "none", jade, 2.6);
+        box(x + j * w, y + r * h, w, h, peach, orange, 3);
+        txt(x + (j + 0.5) * w, y + 59, A[1][j].toFixed(2), 18, ink);
+        txt(385, 282, "softmax(QKᵀ / √d)", 21, ink, 1, 1);
+        end();
+        group("Contributions");
+        txt(602, 32, "V", 24, jade, 1, 1);
+        for (let i = 0; i < 5; i++) {
+          for (let a = 0; a < 4; a++)
+            box(
+              553 + a * 25,
+              47 + i * 25,
+              25,
+              25,
+              mix(i === j ? jade : grey, V[i][a] * 0.78),
+              white,
+              1,
+            );
+          txt(533, 65 + i * 25, "v" + "₁₂₃₄₅"[i], 18, i === j ? jade : grey, 1, 1);
+        }
+        box(553, 47 + j * 25, 100, 25, "none", jade, 3);
+        txt(711, 52 + j * 25, "× " + A[1][j].toFixed(2), 21, orange);
+        txt(659, 205, "Output for q₂", 20, ink);
+        for (let i = 0; i < 4; i++) {
+          let X = 534 + 63 * i;
+          let total = V.reduce((s, row, k) => s + row[i] * A[1][k], 0);
+          let t = V[j][i] * A[1][j];
+          box(X, 272 - 81 * total, 45, 81 * total, "#e4e2f0", purple, 1.5);
+          box(X, 272 - 81 * t, 45, 81 * t, peach, orange, 1.7);
+        }
+        line(525, 272, 778, 272, ink, 2);
+        end();
+      }
+
+      const topics = [
+        {
+          name: "正交投影",
+          file: "projection",
+          title: "梯度落在子空间内外的分量如何区分？",
+          range: [20, 96, 74, 1],
+          knob: "改变残差",
+          f: ortho,
+          modes: ["多点投影", "正交基坐标", "丢弃残差", "单个梯度"],
+          refs: [0, 1],
+          txt: [
+            "蓝色网格表示目标子空间。橙色剖面随梯度抬起，底边和带斜纹的垂边分别对应投影与残差。",
+            "要跟踪一个向量，保留垂足、直角和分量。若前一步刚得到一组正交基，可切到正交基坐标。",
+            "直角标在投影与残差之间。正交分解本身没有规定下游怎样使用它们。",
+          ],
+          note: "Π 表示到子空间 S 的正交投影。橙色网格是穿过向量的辅助剖面。滑块控制残差的相对大小。",
+        },
+        {
+          name: "原型漂移",
+          file: "prototype",
+          title: "两个已知类别的偏移，怎样决定新原型的位置？",
+          range: [10, 90, 64, 1],
+          knob: "第一类权重",
+          f: drift,
+          refs: [4, 5],
+          txt: [
+            "左边用空心、实心中心标记同一类别在两种表示下的位置。右边把两条偏移移到共同起点，橙色菱形随权重在两端之间移动。",
+            "保留一对来源、权重条和目标位置。要讲校准效果时，后接同一类别的预测前后对照。",
+            "同一尺度下，非负归一化加权结果落在两个候选端点之间。不能为了显眼把合成位移随意拉长。",
+          ],
+          note: "滑块调节归一化权重。固定两个偏移，观察加权后的中心如何沿虚线移动。轮廓和点位仅作示意。",
+        },
+        {
+          name: "筛选与保序",
+          file: "threshold",
+          title: "跨过阈值的对象，最后按什么顺序留下？",
+          range: [15, 80, 55, 1],
+          knob: "阈值 τ",
+          f: filtering,
+          refs: [9, 10],
+          txt: [
+            "分数对准原词元。红色虚线一次切开两组，斜纹让落选位置仍能追溯。入选项沿色带汇集，读者不用追一排交叉箭头。",
+            "空间不足时保留阈值、原位置与输出顺序。若采用排序后取前几名，要另外让读者看见排序。",
+            "图中规则是严格大于阈值并保留原序。软加权仍用到所有项，不宜画成硬删除。",
+          ],
+          note: "通用机制示意。拖动阈值，比较哪些词元还在输出序列中。颜色沿用词元身份，斜纹表示落选。",
+        },
+        {
+          name: "注意力与加权",
+          file: "attention",
+          title: "一个注意力分数如何影响最终输出？",
+          range: [1, 5, 3, 1],
+          knob: "追踪键的序号",
+          f: attention,
+          refs: [2, 6],
+          txt: [
+            "蓝色查询行与绿色键列相交，得到橙色权重。右侧值矩阵点亮对应行，底部橙段标出这个值对各输出维度的贡献。",
+            "核心是行、列、交点、同索引的值。可略掉线性层，把空间留给交点与成分占比。",
+            "切换观察对象不会改变整个输出。橙色只代表一项贡献。若值可为负，需改用带零线的正负分量。",
+          ],
+          note: "固定第二个查询，按行归一化。示例用非负值向量。改变键的序号只改变高亮项，完整加权和保持不变。",
+        },
+      ];
+      const esc = (s) =>
+        String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+      function source(i, full = false) {
+        const r = refs[i],
+          link = (url, name) =>
+            url ? '<a rel="noopener" target="_blank" href="' + esc(url) + '">' + name + "</a>" : "";
+        return (
+          '<article class="sample"><div><span class="tag">' +
+          esc(r.lab) +
+          "</span><h4>" +
+          esc(r.name) +
+          "</h4><p>" +
+          esc(r.seen) +
+          "</p>" +
+          (full
+            ? '<p class="small">' + esc(r.limit) + '</p><p class="small">' + esc(r.title) + "</p>"
+            : "") +
+          '<div class="links">' +
+          link(r.paper, "论文") +
+          link(r.gallery, "图库") +
+          link(r.ppt, "PPT") +
+          "</div></div></article>"
+        );
+      }
+
+      function showAll(on) {
+        q("#catalog").hidden = !on;
+        q("#design").hidden = on;
+        q("#export").hidden = on;
+        q("#browse").textContent = on ? "回到示意图" : "查看 11 处参考";
+        if (on && !q("#entries").children.length)
+          q("#entries").innerHTML = refs
+            .map((r, i) => '<div class="entry">' + source(i, true) + "</div>")
+            .join("");
+        qa("nav button").forEach((b, i) => b.setAttribute("aria-pressed", String(!on && i === tab)));
+      }
+      function select(t) {
+        tab = t;
+        mode = 0;
+        const a = topics[t];
+        q("#headline").textContent = a.title;
+        q(".modes").innerHTML = (a.modes || [])
+          .map((s, i) => '<button onclick="setMode(' + i + ')">' + s + "</button>")
+          .join("");
+        q("#knob").textContent = a.knob;
+        let r = q("#range");
+        [r.min, r.max, r.value, r.step] = a.range;
+        q("#hide").checked = false;
+        showAll(false);
+        setMode(0);
+      }
+      function setMode(m) {
+        mode = m;
+        const a = topics[tab],
+          basis = !tab && m == 1;
+        qa(".modes button").forEach((b, i) => b.setAttribute("aria-pressed", String(m === i)));
+        let texts =
+          !tab && m === 0
+            ? [
+                "上层的四个梯度端点各自在蓝色网格上留下落点。橙色竖线表示投影舍掉的部分。重点看第三对点，底面上的投影和带斜纹的竖段分别对应投影和残差。",
+                "有空间时保留多点对应。若只想解释单个梯度，切到单个梯度和丢弃残差看同位对照。接在 SVD 后面可直接用正交基坐标。",
+                "梯度分量互相正交。上层四边形只连接示意端点，不能读成第二个子空间或任务的真实分布。",
+              ]
+            : basis
+              ? [
+                  "把梯度写在与投影子空间适配的一组标准正交基下。左边一组和右边一组坐标互补，叠回去就是原梯度。",
+                  "与 SVD 相邻时，可把对应方向直接对齐。小图只保留两排互补格，公式放回正文。",
+                  "出现在不同坐标上依赖这里选用的基。不能在原始参数矩阵上直接切两半，也不能把分量去向理解为剪枝。",
+                ]
+              : a.txt;
+        qa(".desc p").forEach((p, i) => (p.textContent = texts[i]));
+        q("#legend").textContent =
+          !tab && m === 0
+            ? "四个梯度共用同一投影。调节残差时，蓝色落点保持不动。右侧列出第三个向量的分解。"
+            : basis
+              ? "同一原理的八维示例。前五个基向量张成投影子空间，后三个张成正交补。色带标出各自坐标位置。"
+              : a.note;
+        let ids = !tab && m === 0 ? [0, 1] : basis ? [1, 6] : !tab && mode === 2 ? [0, 8] : a.refs;
+        q(".samples").innerHTML = ids.map((i) => source(i)).join("");
+        q("#how").textContent = "点击图库查看原图，具体规则以本稿为准";
+        render();
+      }
+      function render() {
+        v = +q("#range").value;
+        hidden = q("#hide").checked;
+        q("#value").textContent = tab === 3 ? v : tab ? (v / 100).toFixed(2) : v + "%";
+        buf =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" style="height:auto" stroke-linejoin="round" stroke-linecap="round"><defs>';
+        for (let [id, f, c] of [
+          ["stripe", peach, "#bd642e"],
+          ["muted", "#f7f8fa", "#b6c0c5"],
+        ])
+          buf +=
+            '<pattern id="' +
+            id +
+            '" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="' +
+            f +
+            '"/><path d="M-2 2L2 -2 M0 8L8 0 M6 10L10 6" fill="none" stroke="' +
+            c +
+            '" stroke-width="1.4"/></pattern>';
+        buf += '</defs><rect width="820" height="300" fill="#ffffff"/>';
+        topics[tab].f();
+        buf += "</svg>";
+        q("#viz").innerHTML = buf;
+      }
+      q("#range").oninput = render;
+      q("#hide").onchange = render;
+      q("#reset").onclick = () => {
+        q("#range").value = topics[tab].range[2];
+        q("#hide").checked = false;
+        render();
+      };
+      q("#browse").onclick = () => showAll(q("#catalog").hidden);
+      q("#export").onclick = () => {
+        let a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([buf], { type: "image/svg+xml;charset=utf-8" }));
+        a.download = topics[tab].file + "-" + (mode + 1) + ".svg";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      };
+      q("nav").innerHTML = topics
+        .map(
+          (a, i) =>
+            '<button onclick="select(' + i + ')"><b>0' + (i + 1) + "</b>" + a.name + "</button>",
+        )
+        .join("");
+      select(2);
+    </script>
+  </body>
+</html>

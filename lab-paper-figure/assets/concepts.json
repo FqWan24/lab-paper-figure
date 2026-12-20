@@ -1,0 +1,123 @@
+{
+  "neurips2025-3195-fig1": {
+    "tags": "orthogonal orthogonality shared private decomposition subspace disentangled",
+    "box": [
+      46,
+      9,
+      10,
+      87
+    ],
+    "seen": "横放与竖立的特征网格在同一条边相接，局部直角说明关系，三种视图复用同一画法。",
+    "limit": "先确认谁与谁正交。借网格朝向，不能直接声称两组参数彼此正交。"
+  },
+  "neurips2025-1960": {
+    "tags": "subspace gradient orthogonal projection residual decomposition memory continual",
+    "box": [
+      3,
+      48,
+      94,
+      51
+    ],
+    "seen": "旧空间占位固定，虚线展开剩余部分。提炼出的蓝色窄片又在原位置出现。",
+    "limit": "适合说明容量或基的变化。面积有定量含义时依据实际维数分配。"
+  },
+  "neurips2024-3592": {
+    "tags": "attention similarity matrix alignment weight interaction",
+    "box": [
+      39,
+      11,
+      42,
+      79
+    ],
+    "seen": "两个被点名的行分别出现在查询和键里，交点定位到一个分数，再回到值矩阵同一行。",
+    "limit": "点明行列各是谁。加权聚合中被高亮的单个贡献仍是总和的一部分。"
+  },
+  "cvpr2024-Hou_Visual-Augmented_Dynamic_Semantic_Prototype_for_Generative_Zero-Shot_Learning_CVPR_2024_paper": {
+    "tags": "prototype drift boundary calibration mismatch classification",
+    "box": [
+      70,
+      51,
+      29,
+      45
+    ],
+    "seen": "点群在两幅小图里保持原位，三岔边界张开角度发生变化，读者可以比较哪一批点改了归属。",
+    "limit": "重训分类器未必有可视化的二维边界。只有预测证据时，改用同类别的前后得分。"
+  },
+  "iclr2024-0581": {
+    "tags": "prototype assignment classification matrix boundary ood",
+    "box": [
+      47.6,
+      8,
+      21,
+      79
+    ],
+    "seen": "小圆表示样本，深色方块表示原型，颜色再落到分配矩阵对应的列。",
+    "limit": "一类多中心需有方法依据，若是软分配，硬边界可能误导。"
+  },
+  "iclr2026-0118-fig2": {
+    "tags": "alignment prototype drift multimodal retrieval embedding",
+    "box": [
+      50,
+      9,
+      31,
+      38
+    ],
+    "seen": "两个坐标网格上，同色三角形的顶点关系帮助读者寻找跨空间的对应物。",
+    "limit": "只保留报告支持的配对。分开作图的坐标不能直接拿像素距离比较漂移。"
+  },
+  "neurips2023-2164": {
+    "tags": "memory prompt selection routing frozen storage continual",
+    "box": [
+      2,
+      6,
+      55,
+      86
+    ],
+    "seen": "行与行使用相同槽位，位置不变，实色和灰色区分哪些槽位可更新。",
+    "limit": "冻结、未被读取、未选中分别编码。候选间对比不能误画成时间顺序。"
+  },
+  "iclr2025-1615": {
+    "tags": "retrieval mismatch attention classification alignment",
+    "box": [
+      39,
+      38,
+      60,
+      59
+    ],
+    "seen": "查询车与检索车上标注对应局部，分数与案例同序排列，可回看哪处差异影响首选。",
+    "limit": "只有局部证据时才框定具体区域，不凭类名想象模型注意位置。"
+  },
+  "neurips2025-3115-fig1": {
+    "tags": "tensor decomposition matrix factor incremental memory",
+    "box": [
+      0,
+      3,
+      38,
+      80
+    ],
+    "seen": "各因子沿立方体不同方向摆放，虚框保留旧体积，新项以另一种颜色出现。",
+    "limit": "沿轴扩展、低秩相乘、参数相加不能用同一种拼接来表示。"
+  },
+  "neurips2026-arxiv261033215-fig2": {
+    "tags": "token pruning patch selection scoring position mask threshold",
+    "box": [
+      44,
+      2,
+      39,
+      40
+    ],
+    "seen": "分数柱按 v1 到 v9 的原序排列。v2、v5、v6 在右侧网格中也用绿色标出，能逐个查回原位置。",
+    "limit": "只借编号、颜色和位置的对应关系。原图没有固定阈值线，输出是否保序需另查算法。"
+  },
+  "neurips2026-arxiv261017530-fig3": {
+    "tags": "token pruning selection ranking topk position density",
+    "box": [
+      50,
+      51,
+      49,
+      48
+    ],
+    "seen": "右下角的视觉 KV 网格接到降序分数柱，橙色前段接到保留的短序列，灰色尾段示意淘汰。",
+    "limit": "区分 top-k、固定阈值和保留原位置编码。分数降序只解释选择依据，不能据此认定输出也按分数重排。"
+  }
+}

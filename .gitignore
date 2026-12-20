@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+work/
+output/
+cache/
+*.pptx
+*.pptm
+*.pdf
+*.zip
+catalog.json*
+.env
+.env.*
+.DS_Store
+Thumbs.db

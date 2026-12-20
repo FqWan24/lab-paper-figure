@@ -1,0 +1,3 @@
+# Optional. Pillow builds contact sheets. PyMuPDF renders print proofs.
+Pillow>=10.1
+PyMuPDF>=1.24.3
