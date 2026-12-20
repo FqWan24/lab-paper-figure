@@ -4,11 +4,19 @@ import argparse
 import json
 import posixpath
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 from statistics import median
 from xml.etree import ElementTree as ET
 from zipfile import BadZipFile, ZipFile
+
+# Also support Python's isolated mode without importing from the project directory.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    import layout_metrics
+finally:
+    sys.path.pop(0)
 
 DEFAULT = Path(__file__).resolve().parents[1] / "assets" / "style.json"
 PRES = "ppt/presentation.xml"
@@ -124,46 +132,6 @@ def runs(body, styles, fonts):
             yield text, props
 
 
-def walk(tree, notify, affine=(0, 0, 1, 1), depth=0):
-    """Map child boxes to page coordinates. Skip uncertain geometry, keep its text."""
-    if depth > 80:
-        raise ValueError("Too many nested groups")
-    for obj in tree:
-        kind = obj.tag.split("}")[-1]
-        if kind not in ("sp", "grpSp", "cxnSp", "pic", "graphicFrame"):
-            continue
-        meta = obj.find("*/{*}cNvPr")
-        if meta is None or meta.get("hidden") in ("true", "1"):
-            continue
-        name = meta.get("name") or "#" + meta.get("id", "?")
-        tr = obj.find("{*}xfrm") if kind == "graphicFrame" else obj.find("*/{*}xfrm")
-        box = child = None
-        if affine is not None:
-            unsupported = tr is None or int(tr.get("rot", "0")) % 21600000
-            if kind == "grpSp" and tr is not None:
-                unsupported |= any(tr.get(k) in ("true", "1") for k in ("flipH", "flipV"))
-            if unsupported:
-                notify("geometry", "Check missing or transformed bounds in the rendering.", name)
-            else:
-                off, ext = tr.find("{*}off"), tr.find("{*}ext")
-                ox, oy, sx, sy = affine
-                x = ox + sx * int(off.attrib["x"])
-                y = oy + sy * int(off.attrib["y"])
-                w, h = sx * int(ext.attrib["cx"]), sy * int(ext.attrib["cy"])
-                box = x, y, x + w, y + h
-                if kind == "grpSp":
-                    co, ce = tr.find("{*}chOff"), tr.find("{*}chExt")
-                    if co is not None and ce is not None and int(ce.get("cx")) and int(ce.get("cy")):
-                        dx, dy = w / int(ce.get("cx")), h / int(ce.get("cy"))
-                        child = x - dx * int(co.get("x")), y - dy * int(co.get("y")), dx, dy
-                    else:
-                        notify("geometry", "Check missing or transformed bounds in the rendering.", name)
-        if kind == "grpSp":
-            yield from walk(obj, notify, child, depth + 1)
-        else:
-            yield obj, name, box, meta.get("descr", "")
-
-
 def normalize(face):
     return re.sub("[^a-z0-9]", "", face.lower())
 
@@ -194,7 +162,7 @@ def inspect_page(z, part, pres, style, width, size, number):
     sizes, boxes, accents = [], [], {}
     chars = bold = full = texts = chinese = 0
     primary = primary_bold = 0
-    for shape, name, box, descr in walk(tree, notify):
+    for shape, name, box, descr in layout_metrics.walk(tree, notify):
         if box:
             x, y, r, b = box
             if min(x, y, w - r, h - b) < -0.25 * 12700 / factor:
@@ -221,10 +189,12 @@ def inspect_page(z, part, pres, style, width, size, number):
         styles = list(defaults(shape, layout, master, pres))
         for body in shape.findall(".//{*}txBody"):
             weights = []
+            units = 0
             for text, props in runs(body, styles, theme):
                 chars += len(text)
                 cjk = len(CJK.findall(text))
                 chinese += cjk
+                units += len(text) + cjk
                 is_bold = props.get("b") in ("1", "true")
                 bold += len(text) * is_bold
                 if role not in ("cell", "small", "detail"):
@@ -269,6 +239,8 @@ def inspect_page(z, part, pres, style, width, size, number):
             if weights:
                 texts += 1
                 full += all(weights)
+                if units > config.get("max_label", 32):
+                    notify("long_label", "Shorten the label or move prose to the caption.", name)
     ratio = bold / chars if chars else 0
     if not texts:
         notify("no_text", "No editable slide labels. Check for a flattened figure.", error=True)
@@ -286,9 +258,17 @@ def inspect_page(z, part, pres, style, width, size, number):
         notify("groups", "Group related labels and geometry for joint editing.")
     if texts and (not sizes or median(sizes) < config["min_text_pt"] - 0.05):
         notify("size", "Main text is too small or lacks explicit sizing.", error=True)
-    budget = config["max_chars"] * (width / style["width_pt"]) ** 2 * 3 * h / w
-    if chars + chinese > budget:
-        notify("density", "Check text density. Move explanations to the caption.")
+    # Compare with a 396 x 132 pt figure. A taller canvas should not buy unlimited prose.
+    area = (width / style["width_pt"]) ** 2 * 3 * h / w
+    scale = min(area, area**0.75) if area >= 1 else max(0.35, area**0.85)
+    budget = round(config["max_chars"] * scale)
+    target_chars = round(config.get("target_chars", 270) * scale)
+    if chars + chinese > target_chars:
+        notify(
+            "density",
+            "Move explanations to the caption. Keep the decision and result visible.",
+            error=chars + chinese > budget,
+        )
     # Count placements, not unique shades. A single matching swatch should not
     # excuse unrelated colors on most objects. Native gradients are excluded.
     other = set(accents) - palette
@@ -304,12 +284,29 @@ def inspect_page(z, part, pres, style, width, size, number):
         xs, ys, rs, bs = zip(*boxes)
         margins = [round(v, 4) for v in (min(xs) / w, min(ys) / h, 1 - max(rs) / w, 1 - max(bs) / h)]
         if max(margins) > config["margin"]:
-            notify("margin", "Check excess outer space in the preview.")
+            notify(
+                "margin",
+                "Check excess outer space in the preview.",
+                error=texts >= 4 and max(margins) > 2.5 * config["margin"],
+            )
+    layout = layout_metrics.analyze(tree, w, h, style.get("layout", {}))
+    groups = []
+    for group in tree.findall("{*}grpSp"):
+        meta = group.find("{*}nvGrpSpPr/{*}cNvPr")
+        if meta is None or meta.get("hidden") in ("true", "1"):
+            continue
+        if next(layout_metrics.walk(group, lambda *args: None), None) is not None:
+            groups.append(meta.get("name", "").split("|", 1)[0].strip())
     return {
         "page": number,
         "text_boxes": texts,
         "fully_bold_boxes": full,
         "characters": chars,
+        "text_units": chars + chinese,
+        "text_target": target_chars,
+        "text_limit": budget,
+        "groups": groups,
+        "layout": layout["metrics"],
         "bold_ratio": round(ratio, 4),
         "latin_runs": fonts,
         "median_pt": round(median(sizes), 2) if sizes else None,
@@ -317,7 +314,7 @@ def inspect_page(z, part, pres, style, width, size, number):
         "off_palette_ratio": round(off / total, 4) if total else None,
         "stroke_pt": dict(sorted(strokes.items())),
         "margins_ltrb": margins,
-        "issues": list(issues.values()),
+        "issues": list(issues.values()) + layout["issues"],
     }
 
 
@@ -413,7 +410,7 @@ def proof(path, reports, count, style, width):
                     )
 
 
-def check(args):
+def audit(args):
     profile = json.loads(args.style.read_text(encoding="utf-8-sig"))
     width = args.width_pt if args.width_pt is not None else profile["width_pt"]
     if not 10 <= width <= 2000:
@@ -445,6 +442,12 @@ def check(args):
         "slides": reports,
         "failed": failed,
     }
+    return data
+
+
+def check(args):
+    data = audit(args)
+    reports, width, failed = data["slides"], data["width_pt"], data["failed"]
     if args.json:
         if args.json.is_symlink() or (
             args.json.exists()
@@ -458,6 +461,7 @@ def check(args):
             f"Page {s['page']} @ {width:g} pt | {s['characters']} chars, {s['bold_ratio']:.0%} bold, "
             f"median {s['median_pt']} pt | Latin: {', '.join(s['latin_runs']) or '—'}"
         )
+        print(f"  Text {s['text_units']}/{s['text_limit']} units | Layout: {s['layout']}")
         for issue in s["issues"]:
             names = ", ".join(issue.get("objects", [])[:3])
             print(f"  [{issue['level']}] {issue['code']}  {issue['message']} {names}".rstrip())

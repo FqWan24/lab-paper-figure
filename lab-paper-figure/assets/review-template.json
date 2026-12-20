@@ -1,0 +1,136 @@
+{
+  "gallery": "gallery/top20.json",
+  "gallery_limit": "",
+  "pinterest_limit": "",
+  "pinterest": [
+    {
+      "purpose": "layout",
+      "figure": "Intro",
+      "url": "",
+      "query": "",
+      "seen": "",
+      "use": "",
+      "omit": ""
+    },
+    {
+      "purpose": "mechanism",
+      "figure": "Framework",
+      "url": "",
+      "query": "",
+      "seen": "",
+      "use": "",
+      "omit": ""
+    }
+  ],
+  "core_points": [
+    ""
+  ],
+  "figures": [
+    {
+      "name": "Intro",
+      "kind": "intro",
+      "page": 1,
+      "width_pt": 396,
+      "sketch_a": "",
+      "sketch_b": "",
+      "rounds": [
+        {
+          "pptx": "",
+          "png": "",
+          "observation": ""
+        },
+        {
+          "pptx": "",
+          "png": "",
+          "change": "",
+          "observation": ""
+        },
+        {
+          "pptx": "",
+          "png": "",
+          "change": "",
+          "observation": ""
+        }
+      ],
+      "chosen": 3,
+      "pdf": "",
+      "masked_png": "",
+      "gray_png": "",
+      "read_order": "",
+      "whitespace": "",
+      "partitions": "",
+      "masked_read": "",
+      "print_read": "",
+      "decision": "",
+      "review_notes": "",
+      "concepts": [
+        {
+          "name": "",
+          "source": "",
+          "group": "",
+          "operation": "",
+          "ranks": [],
+          "alternative": "",
+          "a": "",
+          "b": "",
+          "chosen": "",
+          "why": "",
+          "visible": ""
+        }
+      ]
+    },
+    {
+      "name": "Framework",
+      "kind": "framework",
+      "page": 1,
+      "width_pt": 396,
+      "sketch_a": "",
+      "sketch_b": "",
+      "rounds": [
+        {
+          "pptx": "",
+          "png": "",
+          "observation": ""
+        },
+        {
+          "pptx": "",
+          "png": "",
+          "change": "",
+          "observation": ""
+        },
+        {
+          "pptx": "",
+          "png": "",
+          "change": "",
+          "observation": ""
+        }
+      ],
+      "chosen": 3,
+      "pdf": "",
+      "masked_png": "",
+      "gray_png": "",
+      "read_order": "",
+      "whitespace": "",
+      "partitions": "",
+      "masked_read": "",
+      "print_read": "",
+      "decision": "",
+      "review_notes": "",
+      "concepts": [
+        {
+          "name": "",
+          "source": "",
+          "group": "",
+          "operation": "",
+          "ranks": [],
+          "alternative": "",
+          "a": "",
+          "b": "",
+          "chosen": "",
+          "why": "",
+          "visible": ""
+        }
+      ]
+    }
+  ]
+}

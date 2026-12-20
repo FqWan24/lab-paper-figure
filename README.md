@@ -2,7 +2,7 @@
 
 把技术报告画成一对能放进论文的图。**Intro 图**让读者看出原方法在哪个条件下遇到困难。**方法框架图**沿着同一个样本、矩阵或序列，画清楚新方法根据什么改变了结果。
 
-这是一个面向 Codex 的论文绘图 Skill。只给技术报告也能开始。默认从 [Top-Conf Paper Figure Gallery](https://topconf-paper-figure-gallery.cn/) 看图复核 **20 篇不同论文**，借鉴布局和局部画法。每次都从包内的样图、样式参数和原生绘图组件起稿。交付可编辑 PPTX、预览和实际借鉴说明。
+这是一个面向 Codex 的论文绘图 Skill。只给技术报告也能开始。默认从 [Top-Conf Paper Figure Gallery](https://topconf-paper-figure-gallery.cn/) 目视复核 **20 篇不同论文**，另从 [Pinterest](https://www.pinterest.com/) 研究整体构图和局部机制。用包内的样图、样式参数和原生组件保持画风。交付可编辑 PPTX、预览、实际借鉴说明和逐稿对比页。
 
 ## 只有报告时的默认画风
 
@@ -12,7 +12,7 @@
 
 ![框架图，把投影平面、公共垂足、向量和相似度对齐](lab-paper-figure/assets/framework.png)
 
-[双栏中占一栏的 Intro](lab-paper-figure/assets/intro-column.png) · [双层优化的局部示意](lab-paper-figure/assets/bilevel.png) · [下载四份可编辑示例](https://github.com/FqWan24/lab-paper-figure/releases/download/v1.1.0/lab-paper-figure-examples.zip) · [绘图源码](lab-paper-figure/scripts/examples.py) · [字号、色板和验收指南](lab-paper-figure/references/style.md)
+[双栏中占一栏的 Intro](lab-paper-figure/assets/intro-column.png) · [双层优化的局部示意](lab-paper-figure/assets/bilevel.png) · [下载四份可编辑示例](https://github.com/FqWan24/lab-paper-figure/releases/download/v1.2.0/lab-paper-figure-examples.zip) · [绘图源码](lab-paper-figure/scripts/examples.py) · [字号、色板和验收指南](lab-paper-figure/references/style.md)
 
 默认英文用 Palatino Linotype。主要短标签加粗，变量粗斜体。按印刷尺寸分配字号、线宽与间距。投稿规范、作者明确要求或指定样图可以覆盖对应设置。字体文件需在排版环境中可用。
 
@@ -35,6 +35,8 @@
 也可从 [Releases](https://github.com/FqWan24/lab-paper-figure/releases/latest) 下载 `lab-paper-figure.zip`，将解压出的 `lab-paper-figure` 文件夹放入 `~/.codex/skills/`。自定义了 `CODEX_HOME` 时放在其 `skills/` 下。检查最终路径只有一层技能名，即 `skills/lab-paper-figure/SKILL.md`。若本机已有同名定制版，先备份并比对差异。
 
 重启 Codex，打开论文项目，输入 `$` 查找 `lab-paper-figure`。检查实际调用的目录是否有 `assets/style.json`、`assets/framework.png`、`scripts/labdraw.py` 和 `scripts/style_check.py`。更新 GitHub 不会自动替换之前安装的副本。已有同名定制版时，可把公开包解压到项目内单独的工具目录，在新会话中明确指定该目录下的 `SKILL.md`。
+
+使用完整复审流程时，确认样式文件版本至少为 1.2.0，且同一目录内有 [复审指南](lab-paper-figure/references/review.md)、[记录模板](lab-paper-figure/assets/review-template.json) 和 [复审工具](lab-paper-figure/scripts/figure_review.py)。本地还需具备 PowerPoint 或 LibreOffice 等渲染环境。
 
 ## 复制一条试用
 
@@ -66,6 +68,7 @@
 | 提炼主线 | 证据能支持什么结论？读者要追踪的对象是什么？ | [构图与风格](lab-paper-figure/references/design.md) |
 | 复核参考 | 哪些图的读序、分支或局部对本稿有用？实际采用了哪几处？ | [检索和复核](lab-paper-figure/references/gallery.md) |
 | 设计机制 | 遮住模块名，读者能否看出操作怎样改变了对象？ | [核心概念画法](lab-paper-figure/references/concepts.md) |
+| 构图与改稿 | 哪个视觉中心最清楚？每个贡献的两种画法如何取舍？初稿和两轮实改能否看出进步？ | [Pinterest、草图和复审](lab-paper-figure/references/review.md) |
 | 检查可编辑性 | 下载的 PPT 里哪些是文字、线条和组，哪些是整张图片？ | [定位与提取对象](lab-paper-figure/references/ppt-parts.md) |
 | 校样与溯源 | 缩到论文宽度后是否仍清楚？参考的哪一处对应新图的哪个分组？ | [借鉴对照与缩印](lab-paper-figure/references/reference-map.md) |
 
@@ -83,7 +86,16 @@ python lab-paper-figure/scripts/style_check.py work/examples/framework.pptx --wi
 python lab-paper-figure/scripts/style_check.py work/examples/intro-column.pptx --width-pt 216 --strict
 ```
 
-检查器读取实际 PPTX，列出字体、加粗比例、纸面字号、线宽、配色和外沿。可加 `--pdf 对应文件.pdf` 核对导出时的字体替换。缩印后仍需目视检查技术关系、裁切和可读性。可选依赖 Pillow 用于缩略图联系表，PyMuPDF 用于 PDF 校样。
+检查器读取实际 PPTX，列出字体、加粗比例、纸面字号、线宽、配色和外沿。还会按纸面尺寸调整文字预算，估计网格覆盖、最大空矩形和独立分框。可加 `--pdf 对应文件.pdf` 核对导出时的字体替换。缩印后仍需目视检查技术关系、裁切和可读性。可选依赖 Pillow 用于缩略图联系表，PyMuPDF 用于 PDF 校样。
+
+完整绘图时复制记录模板到项目中。保存每张图的两份构图草图、初稿和至少两轮实改，逐项写清每个核心点落在哪个 PPT 组、为何选择这种表达。把遮字副本另行渲染，连同灰度缩印和各轮观察按[指南](lab-paper-figure/references/review.md)填入记录，再生成本地对比页。
+
+```sh
+python lab-paper-figure/scripts/mask_labels.py work/final.pptx --out work/masked.pptx
+python lab-paper-figure/scripts/figure_review.py work/review.json --require-full
+```
+
+打开 `work/comparison.html` 检查取舍。程序能核对条目、稿件差异、分组和版面指标。参考是否确实看过、技术是否讲清、改稿是否更好，需要看图判断。Pinterest 只用公开可见图片，检索用通用视觉词，不上传稿件。缺少可用来源时，按实际数量输出 limited，严格验收不会通过。
 
 ```sh
 python -m pip install -r lab-paper-figure/requirements.txt

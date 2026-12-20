@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "font": "Palatino Linotype",
   "fallbacks": [
     "Book Antiqua",
@@ -55,6 +55,13 @@
     "min_text_pt": 6,
     "max_text_pt": 10,
     "max_chars": 360,
+    "target_chars": 270,
+    "max_label": 32,
     "margin": 0.06
+  },
+  "layout": {
+    "min_coverage": 0.18,
+    "max_void": 0.25,
+    "max_panels": 5
   }
 }

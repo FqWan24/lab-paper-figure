@@ -110,6 +110,28 @@ class StyleTest(unittest.TestCase):
         custom.write_text(json.dumps(config), encoding="utf-8")
         self.cli("--style", custom, "--strict")
 
+    def test_density_alone_blocks_440_units_across_short_labels(self):
+        # Twenty short labels with normal margins and print size. No single long paragraph.
+        for text, units, severity in (
+            ("x" * 14, 280, "review"),
+            ("x" * 22, 440, "error"),
+            ("格" * 11, 440, "error"),
+        ):
+            with self.subTest(text=text):
+                cells = []
+                for n in range(20):
+                    cell = label(f"<r><t>{text}</t></r>", f"Label {n}", 100000 + n % 2 * 5000000)
+                    cell = cell.replace('y="100000"', f'y="{100000 + n // 2 * 320000}"')
+                    cells.append(cell.replace('cy="1500000"', 'cy="300000"'))
+                self.write(group("".join(cells)))
+                slide = self.cli("--strict", expected=int(severity == "error"))[0]
+                self.assertEqual((slide["text_target"], slide["text_limit"]), (270, 360))
+                self.assertEqual(slide["text_units"], units)
+                levels = {i["code"]: i["level"] for i in slide["issues"]}
+                self.assertEqual(levels["density"], severity)
+                self.assertNotIn("long_label", levels)
+                self.assertNotIn("error", [level for code, level in levels.items() if code != "density"])
+
     def test_scripts_and_unresolved_properties(self):
         chinese = "<r><t>矩阵</t></r>"
         variable = '<r><rPr i="1"/><t>x</t></r><r><rPr baseline="-23000" sz="800"/><t>i</t></r>'
