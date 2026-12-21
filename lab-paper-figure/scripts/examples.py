@@ -4,6 +4,7 @@ import argparse
 from math import hypot
 from pathlib import Path
 
+import phase_example
 from labdraw import Figure
 
 # The first coordinate is a known unit nuisance direction. Pair 2 is the target.
@@ -312,6 +313,8 @@ def main():
         "framework": framework,
         "intro-column": lambda: intro(True),
         "bilevel": bilevel,
+        "phase-intro": phase_example.intro,
+        "phase-framework": phase_example.framework,
     }
     if any((args.out / (key + ".pptx")).exists() for key in items):
         cli.error("An example file already exists. Choose another output directory.")

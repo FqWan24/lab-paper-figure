@@ -218,12 +218,26 @@ def selection(doc, *, planning=False):
             excluded.add(item)
             require(cut.get("to") in DESTINATIONS, "Choose caption, body, other_figure or omit.")
             note(cut, "why")
+        # Older reviews remain readable. A new plan always names the visual evidence.
+        depth = planning or "expand" in focus or "second_read" in focus
+        if depth:
+            expand = identity(note(focus, "expand"))
+            require(
+                expand and expand not in {claim, identity(primary), *excluded},
+                key + ": specify the visual evidence to develop within the main relationship.",
+            )
         if not planning:
             read = identity(note(focus, "first_read"))
             require(
                 read and read not in (claim, identity(primary)),
                 key + ": describe what actually stands out in the thumbnail.",
             )
+            if depth:
+                detail = identity(note(focus, "second_read"))
+                require(
+                    detail and detail not in {claim, identity(primary), expand, read, *excluded},
+                    key + ": identify what the reader can verify at print width.",
+                )
     return keys, legacy
 
 
@@ -313,6 +327,12 @@ def review(plan):
     rows, limits = references(base, doc, keys)
     if legacy:
         limits.append("旧版记录缺少每幅图的主旨和取舍。按新模板补齐 focus 并重新复核。")
+    else:
+        for fig in figures:
+            if "expand" not in fig["focus"]:
+                limits.append(
+                    fig["name"] + " 缺少展开方案和纸面细读结果。请补齐 expand 和 second_read。"
+                )
     profile = style.DEFAULT
     if doc.get("style"):
         profile = local(base, doc["style"])
@@ -341,6 +361,7 @@ def compare(doc, summary, base):
         .proof{position:relative;display:block;margin:16px auto;max-width:100%}
         img{width:100%;display:block}i{display:none;position:absolute;outline:2px dashed #bd171e;
         pointer-events:none;background:#bd171e18}#space:checked~article i{display:block}
+        i.gap{outline:2px dotted #593781;background:#59378118}
         .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
         article{padding:16px 0;border-bottom:1px solid #ccd9da;margin:0 0 16px}
         small{color:#475159;display:block;font-variant-numeric:tabular-nums;font-size:14px}
@@ -350,21 +371,22 @@ def compare(doc, summary, base):
         @media print{article,details{break-inside:avoid}label,input{display:none}}</style>""",
         "<h1>论文图逐轮校样</h1>",
         f"<p>{len(doc['figures'])} 张图　·　{summary['gallery_count']} 篇论文　·　{summary['pin_count']} 张 Pinterest 参考图</p>",
-        "<p>点击图片看原尺寸。覆盖率按网格估计，红框标注最大空区，需结合读序判断是否保留。</p>",
-        '<input type="checkbox" id="space"><label for="space">标出各稿最大空区</label>',
+        "<p>点击图片看原尺寸。红框标出最大空区，紫框提示图内稀疏带。检查能否展开关键关系或缩短距离，保留读图所需的间隔。</p>",
+        '<input type="checkbox" id="space"><label for="space">标出各稿最大空区与稀疏带</label>',
         '<input type="checkbox" id="tiny"><label for="tiny">缩至缩略图，先看最醒目的变化</label>',
         "<style>#tiny:checked~article .proof{max-width:320px}#tiny:checked~article p,"
         "#tiny:checked~article small,#tiny:checked~.decision{display:none}</style>",
     ]
 
-    def picture(name, void=None):
+    def picture(name, void=None, sparse=None):
         from urllib.parse import quote
 
         href = quote(local(base, name).relative_to(base).as_posix())
         overlay = ""
-        if void:
-            x, y, w, h = void
-            overlay = f'<i style="left:{x:.2%};top:{y:.2%};width:{w:.2%};height:{h:.2%}"></i>'
+        for bounds, css in ((void, ""), (sparse, "gap")):
+            if bounds:
+                x, y, w, h = bounds
+                overlay += f'<i class="{css}" style="left:{x:.2%};top:{y:.2%};width:{w:.2%};height:{h:.2%}"></i>'
         return f'<a class="proof" href="{href}"><img src="{href}" alt="图稿">{overlay}</a>'
 
     for limit in summary["limits"]:
@@ -377,7 +399,9 @@ def compare(doc, summary, base):
             for label, value in (
                 ("一句话", focus["takeaway"]),
                 ("主角", focus["primary"] + " · " + result["focus_group"]),
+                ("展开的证据", focus.get("expand", "未记录")),
                 ("第一眼", focus["first_read"]),
+                ("按栏宽细读", focus.get("second_read", "未记录")),
             ):
                 parts.append("<p><b>" + label + "</b>" + escape(value) + "</p>")
             for cut in focus["cuts"]:
@@ -416,7 +440,11 @@ def compare(doc, summary, base):
                 f"　覆盖估计 {box['coverage']:.1%}　最大空区 {box['largest_void']:.1%}"
                 f"　独立框估计 {box['panels']}</small>"
             )
-            parts.append(picture(draft["png"], box["void_xywh"]))
+            if box.get("sparse_xywh"):
+                parts.append(
+                    f"<small>紫框内估计覆盖 {box['sparse_coverage']:.1%}，请核对这段空间的用途。</small>"
+                )
+            parts.append(picture(draft["png"], box["void_xywh"], box.get("sparse_xywh")))
             if i > 1:
                 parts.append("<p>改动　" + escape(draft["change"]) + "</p>")
             parts.append("<p>观察　" + escape(draft["observation"]) + "</p></article>")
@@ -492,7 +520,7 @@ def main():
                 "Choose --plan-only before drawing or --require-full after rendering.",
             )
             keys, _ = selection(json.loads(args.plan.read_text(encoding="utf-8-sig")), planning=True)
-            print("planned", len(keys), "figures. Render and review the selected content next.")
+            print("planned", len(keys), "figures.")
             return 0
         require(re.fullmatch(r"[\w-]+", args.out), "Use a simple output name.")
         doc, result = review(args.plan)

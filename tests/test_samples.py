@@ -43,7 +43,14 @@ class SampleTest(unittest.TestCase):
 
         invoke("examples.py", "--out", output)
         invoke("examples.py", "--out", output, status=2)
-        for name, width in [("intro", 396), ("framework", 396), ("intro-column", 216), ("bilevel", 274)]:
+        for name, width in [
+            ("intro", 396),
+            ("framework", 396),
+            ("intro-column", 216),
+            ("bilevel", 274),
+            ("phase-intro", 216),
+            ("phase-framework", 450),
+        ]:
             with self.subTest(name=name):
                 deck = output / (name + ".pptx")
                 report = output / (name + ".json")
@@ -65,7 +72,10 @@ class SampleTest(unittest.TestCase):
                     self.assertGreaterEqual(len(root.findall("./{*}cSld/{*}spTree/{*}grpSp")), 3)
                     self.assertGreater(len(root.findall(".//{*}t")), 8)
                     self.assertTrue(root.findall(".//{*}custGeom"))
-                    self.assertTrue(root.findall(".//{*}rPr[@baseline='-23000']"))
+                    if name == "phase-intro":
+                        self.assertIn("Out = NA", [t.text for t in root.findall(".//{*}t")])
+                    else:
+                        self.assertTrue(root.findall(".//{*}rPr[@baseline='-23000']"))
 
     def test_coordinate_scale_does_not_change_the_print_style(self):
         one = Figure(396, 133)

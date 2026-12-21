@@ -2,6 +2,7 @@
 
 import math
 import re
+from itertools import accumulate, groupby, pairwise
 
 
 def walk(tree, notify, affine=(0, 0, 1, 1), depth=0):
@@ -65,7 +66,7 @@ class _Mask:
                 self.grid[j][left:end] = b"\x01" * (end - left)
 
     def trace(self, pts, fill=False):
-        segments = list(zip(pts, pts[1:]))
+        segments = list(pairwise(pts))
         for (x, y), (u, v) in segments:
             dx, dy = (u - x) * self.cols, (v - y) * self.rows
             n = min(400, 1 + int(max(abs(dx), abs(dy)) * 1.5))
@@ -106,6 +107,53 @@ class _Mask:
                 stack.append((start, height))
         total = self.cols * self.rows
         return sum(map(sum, self.grid)) / total, best / total, gap
+
+    def sparse_region(self):
+        """Locate one broad internal gap, even if a thin connector bisects it."""
+        best, region, density = 0, [], None
+        for vertical, grid in ((False, self.grid), (True, zip(*self.grid))):
+            for x, y, w, h, local in _sparse_bands(grid):
+                empty = w * h * (1 - local)
+                if empty > best:
+                    best, density = empty, local
+                    region = [y, x, h, w] if vertical else [x, y, w, h]
+        return region, density
+
+
+def _sparse_bands(grid):
+    """Scan widths in 5% steps on the bounded mask. Require content on both sides."""
+    rows = [list(accumulate(row, initial=0)) for row in grid]
+    h, w = len(rows), len(rows[0]) - 1
+    flank = round(0.10 * h)
+    for pct in range(15, 101, 5):
+        width = round(w * pct / 100)
+        for x in range(w - width + 1):
+            profile = [(row[x + width] - row[x]) / width for row in rows]
+            low = [v <= 0.16 for v in profile]
+            # Bridge a single scanline, but include its ink in the local mean.
+            bridged = low.copy()
+            for j in range(1, h - 1):
+                if low[j - 1] and low[j + 1]:
+                    bridged[j] = True
+            for sparse, run in groupby(range(h), bridged.__getitem__):
+                if not sparse:
+                    continue
+                indices = list(run)
+                start, end = indices[0], indices[-1] + 1
+                if start < flank or end + flank > h:
+                    continue
+                dx, dy = width / w, (end - start) / h
+                # Ignore gutters and compact pockets of negative space.
+                if dy < 0.13 or max(dx, dy) < 0.45 or dx * dy < 0.07:
+                    continue
+                density = sum(profile[start:end]) / (end - start)
+                if density > 0.085:
+                    continue
+                # A title over an open plot often has only one dense flank.
+                before = sum(profile[start - flank : start]) / flank
+                after = sum(profile[end : end + flank]) / flank
+                if min(before, after) >= max(0.40, 0.5 * max(before, after)):
+                    yield x / w, start / h, dx, dy, density
 
 
 def _visible(style):
@@ -277,6 +325,8 @@ def analyze(tree, w, h, layout):
         "coverage": round(coverage, 4),
         "largest_void": round(void, 4),
         "void_xywh": [round(x, 4) for x in xywh],
+        "sparse_xywh": [],
+        "sparse_coverage": None,
         "panels": len(panels),
     }
     issues = []
@@ -301,4 +351,24 @@ def analyze(tree, w, h, layout):
                 "objects": panels[:10],
             }
         )
+    # Global problems already have actionable checks. Do not stack a local
+    # recommendation on top of them or infer a gap from unresolved geometry.
+    if not issues and not uncertain and len(centers) >= 4:
+        region, local = mask.sparse_region()
+        if region:
+            metrics["sparse_xywh"] = [round(v, 4) for v in region]
+            metrics["sparse_coverage"] = round(local, 4)
+            x, y, dx, dy = region
+            issues.append(
+                {
+                    "level": "review",
+                    "code": "internal_gap",
+                    "message": (
+                        f"Inspect the area at ({x:.0%}, {y:.0%}), size {dx:.0%} × {dy:.0%} "
+                        f"({local:.0%} local coverage). Keep meaningful plot or routing space. "
+                        "Otherwise enlarge the key relation or move connected states closer."
+                    ),
+                    "objects": [],
+                }
+            )
     return {"metrics": metrics, "issues": issues}

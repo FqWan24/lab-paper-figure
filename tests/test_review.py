@@ -90,7 +90,9 @@ class ReviewTest(unittest.TestCase):
             focus=dict(
                 takeaway="Selecting the maximum keeps the middle value.",
                 primary="Selection",
+                expand="Line up the candidates with the cut and the output slot.",
                 first_read="The marked middle cell stands out across all rows.",
+                second_read="The two marks above the line compete for one slot. Only the higher one connects.",
                 cuts=[dict(item="Tie rule", to="caption", why="The top value is unique.")],
             ),
             page=1,
@@ -160,11 +162,13 @@ class ReviewTest(unittest.TestCase):
             (result["primary"], result["focus_group"], result["off_page"]), ("Selection", "F1", 1)
         )
         self.assertIn("&lt;clear&gt;", page)
+        self.assertIn(self.fig["focus"]["second_read"], page)
         self.assertNotIn('src="https:', page)
 
     def test_plan_before_sources_or_rendering(self):
         focus = self.fig["focus"]
         del focus["first_read"]
+        del focus["second_read"]
         self.cli()  # A final review must report what stood out in the actual rendering.
         self.plan = dict(
             figures=[dict(name="Fig", kind="framework", focus=focus, concepts=[dict(name="Selection")])]
@@ -173,6 +177,23 @@ class ReviewTest(unittest.TestCase):
         self.cli(2, "--plan-only", "--require-full")
         focus["primary"] = "Unlisted"
         self.cli(2, "--plan-only")
+
+    def test_expand_and_close_inspection_must_add_information(self):
+        focus = self.fig["focus"]
+        for field in ("takeaway", "first_read", "expand"):
+            focus["second_read"] = focus[field].upper().rstrip(".") + "!"
+            self.cli()
+        focus["expand"] = focus["primary"]
+        self.cli(2, "--plan-only")
+
+    def test_older_focus_is_readable_but_not_complete(self):
+        focus = self.fig["focus"]
+        del focus["expand"], focus["second_read"]
+        self.cli(2, "--plan-only")
+        data, page = self.cli(0)
+        self.assertEqual(data["status"], "limited")
+        self.assertIn("second_read", page)
+        self.cli(1, "--require-full")
 
     def test_first_read_cannot_be_a_copy_of_the_intended_message(self):
         focus = self.fig["focus"]

@@ -36,7 +36,9 @@
             "why": ""
           }
         ],
-        "first_read": ""
+        "expand": "",
+        "first_read": "",
+        "second_read": ""
       },
       "page": 1,
       "width_pt": 396,
@@ -102,7 +104,9 @@
             "why": ""
           }
         ],
-        "first_read": ""
+        "expand": "",
+        "first_read": "",
+        "second_read": ""
       },
       "page": 1,
       "width_pt": 396,

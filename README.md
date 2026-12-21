@@ -4,11 +4,15 @@
 
 这是一个面向 Codex 的论文绘图 Skill。只给技术报告也能开始。默认从 [Top-Conf Paper Figure Gallery](https://topconf-paper-figure-gallery.cn/) 目视复核 **20 篇不同论文**，另从 [Pinterest](https://www.pinterest.com/) 研究整体构图和局部机制。用包内的样图、样式参数和原生组件保持画风。交付可编辑 PPTX、预览、实际借鉴说明和逐稿对比页。
 
-## 先决定省掉什么
+## 哪些该收，哪些值得展开
 
-每张图先写一句希望读者记住的判断。Intro 聚焦一处矛盾，框架图展开能解释它的机制。辅助条件贴近主角，只有拿掉会导致具体误读时才占用图面。给主角腾出的空间用来放大差异，保持必要的留白。
+先把图缩到 320 像素宽，看第一眼能否找到关键变化。再回到论文栏宽，看读者能否沿着同一对象核对为什么发生了变化。压缩实现细节，把省下的空间用来画出推理中最容易跳过的那一步。两张草图同宽比较，选择主次清楚、细看有依据的一稿。
 
-例如，两个请求都超过阈值，为什么只有一个进入队列？把两条损失、同一条阈值线和唯一的等待名额放在一起，读者就能直接比较两种去向。其余请求的逐行减法、总分展开和本例没发生的平局可移到图外。若论文研究的恰好是同分决策，就要换成平局算例，突出决胜依据。详见[构图与取舍](lab-paper-figure/references/design.md)。
+以两路传感器的假设读数为例。错开两格时，直接平均会压低两个高峰。[窄栏 Intro](lab-paper-figure/assets/phase-intro.png) 用中间的轨迹把上方错开的峰连到下方重合的位置。框架图在同一条半径上对齐两个时钟的索引，让容差带随 A 的读数起伏。第 3 格的点正好压线，均值为 2.5。第 5 格越界，保留原始对 (0, 4)，仅融合输出缺失。其余七种移位的逐项复算留在图外。
+
+![双环表示同一次循环移位，容差带区分边界点与越界点](lab-paper-figure/assets/phase-framework.png)
+
+[如何决定展开到哪一步](lab-paper-figure/references/design.md) · [示例计算与绘图源码](lab-paper-figure/scripts/phase_example.py)
 
 ## 只有报告时的默认画风
 
@@ -18,7 +22,7 @@
 
 ![框架图，把投影平面、公共垂足、向量和相似度对齐](lab-paper-figure/assets/framework.png)
 
-[双栏中占一栏的 Intro](lab-paper-figure/assets/intro-column.png) · [双层优化的局部示意](lab-paper-figure/assets/bilevel.png) · [下载四份可编辑示例](https://github.com/FqWan24/lab-paper-figure/releases/download/v1.3.0/lab-paper-figure-examples.zip) · [绘图源码](lab-paper-figure/scripts/examples.py) · [字号、色板和验收指南](lab-paper-figure/references/style.md)
+[双栏中占一栏的 Intro](lab-paper-figure/assets/intro-column.png) · [双层优化的局部示意](lab-paper-figure/assets/bilevel.png) · [下载六份可编辑示例](https://github.com/FqWan24/lab-paper-figure/releases/download/v1.4.0/lab-paper-figure-examples.zip) · [绘图源码](lab-paper-figure/scripts/examples.py) · [字号、色板和验收指南](lab-paper-figure/references/style.md)
 
 默认英文用 Palatino Linotype。主要短标签加粗，变量粗斜体。按印刷尺寸分配字号、线宽与间距。投稿规范、作者明确要求或指定样图可以覆盖对应设置。字体文件需在排版环境中可用。
 
@@ -42,7 +46,7 @@
 
 重启 Codex，打开论文项目，输入 `$` 查找 `lab-paper-figure`。检查实际调用的目录是否有 `assets/style.json`、`assets/framework.png`、`scripts/labdraw.py` 和 `scripts/style_check.py`。更新 GitHub 不会自动替换之前安装的副本。已有同名定制版时，可把公开包解压到项目内单独的工具目录，在新会话中明确指定该目录下的 `SKILL.md`。
 
-使用完整复审流程时，确认样式文件版本至少为 1.3.0，且同一目录内有 [复审指南](lab-paper-figure/references/review.md)、[记录模板](lab-paper-figure/assets/review-template.json) 和 [复审工具](lab-paper-figure/scripts/figure_review.py)。本地还需具备 PowerPoint 或 LibreOffice 等渲染环境。
+使用完整复审流程时，确认样式文件版本至少为 1.4.0，且同一目录内有 [复审指南](lab-paper-figure/references/review.md)、[记录模板](lab-paper-figure/assets/review-template.json) 和 [复审工具](lab-paper-figure/scripts/figure_review.py)。本地还需具备 PowerPoint 或 LibreOffice 等渲染环境。
 
 ## 复制一条试用
 
@@ -74,7 +78,7 @@
 | 提炼主线 | 证据能支持什么结论？读者要追踪的对象是什么？ | [构图与风格](lab-paper-figure/references/design.md) |
 | 复核参考 | 哪些图的读序、分支或局部对本稿有用？实际采用了哪几处？ | [检索和复核](lab-paper-figure/references/gallery.md) |
 | 设计机制 | 遮住模块名，读者能否看出操作怎样改变了对象？ | [核心概念画法](lab-paper-figure/references/concepts.md) |
-| 构图与改稿 | 缩到小图时，哪处变化先被看到？能否再删一项而不损失判断依据？ | [Pinterest、草图和复审](lab-paper-figure/references/review.md) |
+| 构图与改稿 | 缩到小图时，哪处变化先被看到？细看时，能否在原位置核对原因？ | [Pinterest、草图和复审](lab-paper-figure/references/review.md) |
 | 检查可编辑性 | 下载的 PPT 里哪些是文字、线条和组，哪些是整张图片？ | [定位与提取对象](lab-paper-figure/references/ppt-parts.md) |
 | 校样与溯源 | 缩到论文宽度后是否仍清楚？参考的哪一处对应新图的哪个分组？ | [借鉴对照与缩印](lab-paper-figure/references/reference-map.md) |
 
@@ -82,7 +86,7 @@
 
 ## 本地运行工具
 
-Codex 根据报告设计图形关系，再调用组件或适合该论文的创作工具绘制。内置组件支持原生文字与上下标、矢量图形、矩阵、特征条、箭头和嵌套分组。生成示例命令会重建上面的四份可编辑示意文件。它不读取论文，也不会替你选择论文布局。
+Codex 根据报告设计图形关系，再调用组件或适合该论文的创作工具绘制。内置组件支持原生文字与上下标、矢量图形、矩阵、特征条、箭头和嵌套分组。生成示例命令会重建上面的六份可编辑示意文件。它不读取论文，也不会替你选择论文布局。
 
 在仓库根目录运行，需 Python 3.10 或更高版本。原生组件、示例、PPTX 检查与基础检索只依赖标准库。解压发布包后也可在 `lab-paper-figure` 文件夹的上一级运行。
 
@@ -94,13 +98,13 @@ python lab-paper-figure/scripts/style_check.py work/examples/intro-column.pptx -
 
 检查器读取实际 PPTX，列出字体、加粗比例、纸面字号、线宽、配色和外沿。还会按纸面尺寸调整文字预算，估计网格覆盖、最大空矩形和独立分框。即使总字数低，纯数字标签占比过高也会提示试画只标关键读数的一版。核对数据是读图任务时应保留必要的完整数值。可加 `--pdf 对应文件.pdf` 核对导出时的字体替换。缩印后仍需目视检查技术关系、裁切和可读性。可选依赖 Pillow 用于缩略图联系表，PyMuPDF 用于 PDF 校样。
 
-完整绘图时复制[记录模板](lab-paper-figure/assets/review-template.json)到项目中。先按[指南](lab-paper-figure/references/review.md)选定每张图的主旨、主角、必要辅助和图外细节。检索和绘图前就能运行规划检查。
+完整绘图时复制[记录模板](lab-paper-figure/assets/review-template.json)到项目中。先按[指南](lab-paper-figure/references/review.md)选定每张图的主旨、主角、必要辅助和图外细节。在 `focus.expand` 写出关键位置怎样用图形解释。检索和绘图前就能运行规划检查。
 
 ```sh
 python lab-paper-figure/scripts/figure_review.py work/review.json --plan-only
 ```
 
-保存每张图的两份构图草图、初稿和至少两轮实改，为入选的核心关系记录两种画法和成品分组。把遮字副本另行渲染，核对灰度缩印，写下缩略图的实际第一眼和选稿理由，再生成本地对比页。
+保存每张图的两份构图草图、初稿和至少两轮实改，为入选的核心关系记录两种画法和成品分组。把遮字副本另行渲染，核对灰度缩印，写下缩略图第一眼和印刷尺寸下能进一步确认的依据，分别填到 `focus.first_read` 和 `focus.second_read`。对比页勾选空区，可看到最大空矩形和内部稀疏带。稀疏带仅提示目视复核。
 
 ```sh
 python lab-paper-figure/scripts/mask_labels.py work/final.pptx --out work/masked.pptx

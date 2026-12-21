@@ -54,6 +54,72 @@ class LayoutTest(unittest.TestCase):
         self.assertLess(result["metrics"]["coverage"], 0.09)
         self.assertEqual(result["issues"][0]["level"], "error")
 
+    def test_internal_band_is_review_only_even_with_high_global_coverage(self):
+        for vertical in (False, True):
+            with self.subTest(vertical=vertical):
+                f = Figure(396, 132)
+                colors = ["mint", "cyan", "gold", "mint"]
+                if vertical:
+                    for x in (5, 235):
+                        f.strip(x, 5, 156, 122, colors, vertical=True)
+                    f.arrow([(161, 66), (235, 66)])
+                else:
+                    for y in (5, 77):
+                        f.strip(5, y, 386, 50, colors)
+                    f.arrow([(198, 55), (198, 77)])
+                result = analyze(*slide(f), {})
+                [issue] = result["issues"]
+                self.assertEqual((issue["level"], issue["code"]), ("review", "internal_gap"))
+                metrics = result["metrics"]
+                self.assertGreater(metrics["coverage"], 0.7)
+                self.assertLess(metrics["largest_void"], 0.1)
+                self.assertGreater(metrics["sparse_coverage"], 0)
+                self.assertLess(metrics["sparse_coverage"], 0.05)
+                x, y, w, h = metrics["sparse_xywh"]
+                self.assertAlmostEqual(x + w / 2, 0.5, delta=0.02)
+                self.assertAlmostEqual(y + h / 2, 0.5, delta=0.02)
+                self.assertEqual(h if vertical else w, 1)
+
+    def test_local_gap_crossed_by_an_arrow_and_then_reclaimed(self):
+        def check(height):
+            f = Figure(396, 132)
+            colors = ["mint", "cyan", "gold", "mint"]
+            f.strip(5, 5, 276, 122, colors * 2)
+            for y in (5, 127 - height):
+                f.strip(285, y, 106, height, colors)
+            f.arrow([(285, 66), (365, 66)])
+            return analyze(*slide(f), {})
+
+        result = check(28)
+        self.assertEqual([i["code"] for i in result["issues"]], ["internal_gap"])
+        x, y, w, h = result["metrics"]["sparse_xywh"]
+        self.assertGreater(x, 0.7)
+        self.assertGreater(w, 0.2)
+        self.assertLess(y, 0.3)
+        self.assertGreater(y + h, 0.7)
+        # Enlarge the same two states without adding any marks.
+        repaired = check(53)
+        self.assertEqual(repaired["issues"], [])
+        self.assertEqual(repaired["metrics"]["sparse_xywh"], [])
+        self.assertIsNone(repaired["metrics"]["sparse_coverage"])
+
+    def test_keep_narrow_gutter_and_plot_headroom(self):
+        f = Figure(396, 132)
+        colors = ["mint", "cyan", "gold", "mint"]
+        for y in (5, 71):
+            f.strip(5, y, 386, 56, colors)
+        self.assertEqual(analyze(*slide(f), {})["issues"], [])
+        chart = Figure(396, 132)
+        chart.strip(5, 5, 200, 122, colors)
+        chart.text("Success rate", 211, 6, 177, 12, "heading")
+        for i, height in enumerate((35, 48, 70, 55, 38, 48, 62)):
+            chart.rect(219 + 24 * i, 111 - height, 15, height, "cyan")
+        chart.line(211, 111, 389, 111)
+        chart.line(211, 19, 211, 111)
+        result = analyze(*slide(chart), {})
+        self.assertGreater(result["metrics"]["largest_void"], 0.07)
+        self.assertEqual(result["issues"], [])
+
     def test_repeated_cards(self):
         f = Figure(396, 132)
         for i in range(10):
