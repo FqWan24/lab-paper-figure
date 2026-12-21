@@ -160,7 +160,7 @@ def inspect_page(z, part, pres, style, width, size, number):
 
     fonts, fills, strokes = Counter(), Counter(), Counter()
     sizes, boxes, accents = [], [], {}
-    chars = bold = full = texts = chinese = 0
+    chars = bold = full = texts = chinese = numeric = 0
     primary = primary_bold = 0
     for shape, name, box, descr in layout_metrics.walk(tree, notify):
         if box:
@@ -190,7 +190,9 @@ def inspect_page(z, part, pres, style, width, size, number):
         for body in shape.findall(".//{*}txBody"):
             weights = []
             units = 0
+            fragments = []
             for text, props in runs(body, styles, theme):
+                fragments.append(text)
                 chars += len(text)
                 cjk = len(CJK.findall(text))
                 chinese += cjk
@@ -238,6 +240,8 @@ def inspect_page(z, part, pres, style, width, size, number):
                     notify("role_size", "Compare this role with its target size.", name)
             if weights:
                 texts += 1
+                if re.fullmatch(r"[+−-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)%?", "".join(fragments)):
+                    numeric += 1
                 full += all(weights)
                 if units > config.get("max_label", 32):
                     notify("long_label", "Shorten the label or move prose to the caption.", name)
@@ -254,6 +258,17 @@ def inspect_page(z, part, pres, style, width, size, number):
         )
     elif texts >= 12 and full == texts:
         notify("hierarchy", "Check whether secondary values compete with primary labels.")
+    # Several full rows of short scores can obscure a result even below the character budget.
+    # A real data table may need them all. This is a prompt for comparison, never a rejection.
+    if (
+        texts
+        and numeric >= config.get("numeric_review_count", 30)
+        and numeric / texts >= config.get("numeric_review_share", 0.6)
+    ):
+        notify(
+            "numeric_detail",
+            f"{numeric}/{texts} labels are numbers. Compare a version with only decisive labels, preserving the data and scale.",
+        )
     if not tree.findall("{*}grpSp"):
         notify("groups", "Group related labels and geometry for joint editing.")
     if texts and (not sizes or median(sizes) < config["min_text_pt"] - 0.05):
@@ -300,6 +315,7 @@ def inspect_page(z, part, pres, style, width, size, number):
     return {
         "page": number,
         "text_boxes": texts,
+        "numeric_labels": numeric,
         "fully_bold_boxes": full,
         "characters": chars,
         "text_units": chars + chinese,

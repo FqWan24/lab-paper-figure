@@ -411,6 +411,7 @@ def compare(doc, summary, base):
             tag = " · 采用" if i == result["chosen"] else ""
             parts.append(
                 f"<article><b>第 {i} 稿{tag}</b><small>文字 {stats['text_units']} / {stats['text_limit']}"
+                f"　纯数字标签 {stats['numeric_labels']} / {stats['text_boxes']}"
                 f"　粗体 {stats['bold_ratio']:.0%}　字号中位数 {stats['median_pt']} pt"
                 f"　覆盖估计 {box['coverage']:.1%}　最大空区 {box['largest_void']:.1%}"
                 f"　独立框估计 {box['panels']}</small>"

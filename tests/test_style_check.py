@@ -132,6 +132,23 @@ class StyleTest(unittest.TestCase):
                 self.assertNotIn("long_label", levels)
                 self.assertNotIn("error", [level for code, level in levels.items() if code != "density"])
 
+    def test_many_numbers_can_dominate_without_exceeding_text_limit(self):
+        for count, total, expected in [(30, 50, True), (29, 48, False), (30, 51, False)]:
+            with self.subTest(count=count, total=total):
+                cells = []
+                for i in range(total):
+                    # Different runs within one number count once. Indexed variables aren't bare values.
+                    value = "<r><t>−1.</t></r><r><t>5%</t></r>" if i < count else "<r><t>x2</t></r>"
+                    cell = label(value, f"Sample {i}", 100000 + (i % 6) * 1660000)
+                    cell = cell.replace('y="100000"', f'y="{100000 + i // 6 * 360000}"')
+                    cells.append(cell.replace('cx="4800000" cy="1500000"', 'cx="1500000" cy="340000"'))
+                self.write(group("".join(cells)))
+                result = self.cli("--strict")[0]
+                self.assertEqual(result["numeric_labels"], count)
+                self.assertLess(result["text_units"], result["text_target"])
+                levels = {v["code"]: v["level"] for v in result["issues"]}
+                self.assertEqual(levels.get("numeric_detail"), "review" if expected else None)
+
     def test_scripts_and_unresolved_properties(self):
         chinese = "<r><t>矩阵</t></r>"
         variable = '<r><rPr i="1"/><t>x</t></r><r><rPr baseline="-23000" sz="800"/><t>i</t></r>'

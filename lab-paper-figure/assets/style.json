@@ -57,6 +57,8 @@
     "max_chars": 360,
     "target_chars": 270,
     "max_label": 32,
+    "numeric_review_count": 30,
+    "numeric_review_share": 0.6,
     "margin": 0.06
   },
   "layout": {
