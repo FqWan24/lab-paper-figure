@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450pt" height="168pt" viewBox="0 0 450 168" role="img" aria-labelledby="title desc">
+<title id="title">Phase correction and selective fusion</title>
+<desc id="desc">Select one circular shift by minimizing the sum of absolute differences. Shift two minimizes this sum at five. Apply the same shift to every bin, average pairs within the tolerance, and retain the pair at bin five with a missing output.</desc>
+<g font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#172d40">
+<rect x="0" y="0" width="450" height="168" fill="#ffffff"/>
+<text x="2" y="11" text-anchor="start" fill="#076e63" font-size="10" font-weight="bold">1</text>
+<text x="15" y="11" text-anchor="start" fill="#172d40" font-size="10" font-weight="bold">Select one shift for the cycle</text>
+<text x="205" y="11" text-anchor="start" fill="#076e63" font-size="10" font-weight="bold">2</text>
+<text x="218" y="11" text-anchor="start" fill="#172d40" font-size="10" font-weight="bold">Test each pair after alignment</text>
+<text x="447" y="11" text-anchor="end" fill="#4c6373" font-size="9" font-weight="bold">δ = 1</text>
+<text x="5" y="27" text-anchor="start" fill="#2367a5" font-size="9" font-weight="bold">A</text>
+<text x="26" y="27" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="45.45" y="27" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">1</text>
+<text x="64.9" y="27" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">5</text>
+<text x="84.35" y="27" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">2</text>
+<text x="103.8" y="27" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="123.25" y="27" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="142.7" y="27" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">2</text>
+<text x="162.15" y="27" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">1</text>
+<text x="5" y="40" text-anchor="start" fill="#d57a26" font-size="9" font-weight="bold">B</text>
+<text x="26" y="40" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">2</text>
+<text x="45.45" y="40" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">1</text>
+<text x="64.9" y="40" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="84.35" y="40" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">1</text>
+<text x="103.8" y="40" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">5</text>
+<text x="123.25" y="40" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">3</text>
+<text x="142.7" y="40" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="162.15" y="40" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">4</text>
+<line x1="2" y1="45.5" x2="172" y2="45.5" stroke="#d5dfe4" stroke-width="0.55"/>
+<text x="2" y="60" text-anchor="start" fill="#172d40" font-size="9" font-weight="normal">E(k) =</text>
+<text x="35.5" y="60.5" text-anchor="middle" fill="#172d40" font-size="10" font-weight="normal">∑</text>
+<text x="35.5" y="51.75" text-anchor="middle" fill="#172d40" font-size="6" font-weight="normal">7</text>
+<text x="35.5" y="68.25" text-anchor="middle" fill="#172d40" font-size="6" font-weight="normal">i = 0</text>
+<text x="46" y="60" text-anchor="start" fill="#172d40" font-size="9" font-weight="normal">|A[i] − B[(i + k) mod 8]|</text>
+<rect x="19.5" y="78.92" width="13" height="52.08" fill="#aabfce"/>
+<text x="26" y="75.72" text-anchor="middle" fill="#172d40" font-size="8.4" font-weight="normal">21</text>
+<text x="26" y="142.2" text-anchor="middle" fill="#4c6373" font-size="8.2" font-weight="normal">0</text>
+<rect x="38.95" y="93.8" width="13" height="37.2" fill="#aabfce"/>
+<text x="45.45" y="90.6" text-anchor="middle" fill="#172d40" font-size="8.4" font-weight="normal">15</text>
+<text x="45.45" y="142.2" text-anchor="middle" fill="#4c6373" font-size="8.2" font-weight="normal">1</text>
+<rect x="58.4" y="118.6" width="13" height="12.4" fill="#076e63"/>
+<text x="64.9" y="115.4" text-anchor="middle" fill="#076e63" font-size="8.4" font-weight="bold">5</text>
+<text x="64.9" y="142.2" text-anchor="middle" fill="#076e63" font-size="8.2" font-weight="bold">2</text>
+<rect x="77.85" y="88.84" width="13" height="42.16" fill="#aabfce"/>
+<text x="84.35" y="85.64" text-anchor="middle" fill="#172d40" font-size="8.4" font-weight="normal">17</text>
+<text x="84.35" y="142.2" text-anchor="middle" fill="#4c6373" font-size="8.2" font-weight="normal">3</text>
+<rect x="97.3" y="83.88" width="13" height="47.12" fill="#aabfce"/>
+<text x="103.8" y="80.68" text-anchor="middle" fill="#172d40" font-size="8.4" font-weight="normal">19</text>
+<text x="103.8" y="142.2" text-anchor="middle" fill="#4c6373" font-size="8.2" font-weight="normal">4</text>
+<rect x="116.75" y="103.72" width="13" height="27.28" fill="#aabfce"/>
+<text x="123.25" y="100.52" text-anchor="middle" fill="#172d40" font-size="8.4" font-weight="normal">11</text>
+<text x="123.25" y="142.2" text-anchor="middle" fill="#4c6373" font-size="8.2" font-weight="normal">5</text>
+<rect x="136.2" y="98.76" width="13" height="32.24" fill="#aabfce"/>
+<text x="142.7" y="95.56" text-anchor="middle" fill="#172d40" font-size="8.4" font-weight="normal">13</text>
+<text x="142.7" y="142.2" text-anchor="middle" fill="#4c6373" font-size="8.2" font-weight="normal">6</text>
+<rect x="155.65" y="83.88" width="13" height="47.12" fill="#aabfce"/>
+<text x="162.15" y="80.68" text-anchor="middle" fill="#172d40" font-size="8.4" font-weight="normal">19</text>
+<text x="162.15" y="142.2" text-anchor="middle" fill="#4c6373" font-size="8.2" font-weight="normal">7</text>
+<line x1="15" y1="131" x2="172" y2="131" stroke="#95a8b5" stroke-width="0.65"/>
+<text x="5" y="142" text-anchor="start" fill="#4c6373" font-size="8.4" font-weight="bold">k</text>
+<text x="2" y="161" text-anchor="start" fill="#4c6373" font-size="8.4" font-weight="normal">For ties, choose the smallest k.</text>
+<text x="185" y="78" text-anchor="middle" fill="#076e63" font-size="8.8" font-weight="bold">k* = 2</text>
+<line x1="172.5" y1="85.5" x2="194" y2="85.5" stroke="#076e63" stroke-width="1.2"/>
+<path d="M 193 82.5 l 5 3 -5 3 Z" fill="#076e63"/>
+<text x="205" y="28" text-anchor="start" fill="#172d40" font-size="8.7" font-weight="normal">B′[i] = B[(i + 2) mod 8]</text>
+<text x="448" y="28" text-anchor="end" fill="#172d40" font-size="8.7" font-weight="normal">d[i] = |A[i] − B′[i]|</text>
+<rect x="204" y="36" width="244" height="16" fill="#f1f4f7"/>
+<rect x="204" y="101" width="244" height="19" fill="#e0f3ee"/>
+<rect x="373.6" y="36" width="24.8" height="84" fill="#feeae6"/>
+<line x1="204" y1="52" x2="448" y2="52" stroke="#d5dfe4" stroke-width="0.55"/>
+<line x1="204" y1="68" x2="448" y2="68" stroke="#d5dfe4" stroke-width="0.55"/>
+<line x1="204" y1="84" x2="448" y2="84" stroke="#d5dfe4" stroke-width="0.55"/>
+<line x1="204" y1="100" x2="448" y2="100" stroke="#d5dfe4" stroke-width="0.55"/>
+<text x="208" y="47" text-anchor="start" fill="#4c6373" font-size="8.5" font-weight="bold">Bin i</text>
+<text x="262" y="47" text-anchor="middle" fill="#4c6373" font-size="8.6" font-weight="normal">0</text>
+<text x="286.8" y="47" text-anchor="middle" fill="#4c6373" font-size="8.6" font-weight="normal">1</text>
+<text x="311.6" y="47" text-anchor="middle" fill="#4c6373" font-size="8.6" font-weight="normal">2</text>
+<text x="336.4" y="47" text-anchor="middle" fill="#4c6373" font-size="8.6" font-weight="normal">3</text>
+<text x="361.2" y="47" text-anchor="middle" fill="#4c6373" font-size="8.6" font-weight="normal">4</text>
+<text x="386" y="47" text-anchor="middle" fill="#a43534" font-size="8.6" font-weight="normal">5</text>
+<text x="410.8" y="47" text-anchor="middle" fill="#4c6373" font-size="8.6" font-weight="normal">6</text>
+<text x="435.6" y="47" text-anchor="middle" fill="#4c6373" font-size="8.6" font-weight="normal">7</text>
+<text x="208" y="63" text-anchor="start" fill="#2367a5" font-size="8.5" font-weight="bold">A[i]</text>
+<text x="262" y="63" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="286.8" y="63" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">1</text>
+<text x="311.6" y="63" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">5</text>
+<text x="336.4" y="63" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">2</text>
+<text x="361.2" y="63" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="386" y="63" text-anchor="middle" fill="#a43534" font-size="8.6" font-weight="normal">0</text>
+<text x="410.8" y="63" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">2</text>
+<text x="435.6" y="63" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">1</text>
+<text x="208" y="79" text-anchor="start" fill="#d57a26" font-size="8.5" font-weight="bold">B′[i]</text>
+<text x="262" y="79" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="286.8" y="79" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">1</text>
+<text x="311.6" y="79" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">5</text>
+<text x="336.4" y="79" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">3</text>
+<text x="361.2" y="79" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="386" y="79" text-anchor="middle" fill="#a43534" font-size="8.6" font-weight="normal">4</text>
+<text x="410.8" y="79" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">2</text>
+<text x="435.6" y="79" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">1</text>
+<text x="208" y="95" text-anchor="start" fill="#172d40" font-size="8.5" font-weight="bold">d[i]</text>
+<text x="262" y="95" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="286.8" y="95" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="311.6" y="95" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="336.4" y="95" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">1</text>
+<text x="361.2" y="95" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="386" y="95" text-anchor="middle" fill="#a43534" font-size="8.6" font-weight="bold">4</text>
+<text x="410.8" y="95" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="435.6" y="95" text-anchor="middle" fill="#172d40" font-size="8.6" font-weight="normal">0</text>
+<text x="208" y="114" text-anchor="start" fill="#076e63" font-size="8.5" font-weight="bold">Output</text>
+<text x="262" y="114" text-anchor="middle" fill="#076e63" font-size="9" font-weight="bold">0</text>
+<text x="286.8" y="114" text-anchor="middle" fill="#076e63" font-size="9" font-weight="bold">1</text>
+<text x="311.6" y="114" text-anchor="middle" fill="#076e63" font-size="9" font-weight="bold">5</text>
+<text x="336.4" y="114" text-anchor="middle" fill="#076e63" font-size="9" font-weight="bold">2.5</text>
+<text x="361.2" y="114" text-anchor="middle" fill="#076e63" font-size="9" font-weight="bold">0</text>
+<text x="386" y="114" text-anchor="middle" fill="#a43534" font-size="9" font-weight="bold">—</text>
+<text x="410.8" y="114" text-anchor="middle" fill="#076e63" font-size="9" font-weight="bold">2</text>
+<text x="435.6" y="114" text-anchor="middle" fill="#076e63" font-size="9" font-weight="bold">1</text>
+<text x="205" y="139" text-anchor="start" fill="#076e63" font-size="8.8" font-weight="bold">d[i] ≤ δ</text>
+<line x1="245" y1="136" x2="253" y2="136" stroke="#076e63" stroke-width="1.2"/>
+<path d="M 252 133 l 5 3 -5 3 Z" fill="#076e63"/>
+<text x="264" y="139" text-anchor="start" fill="#172d40" font-size="8.7" font-weight="normal">Average the pair, (A[i] + B′[i]) / 2.</text>
+<text x="205" y="160" text-anchor="start" fill="#a43534" font-size="8.8" font-weight="bold">d[i] &gt; δ</text>
+<line x1="245" y1="157" x2="253" y2="157" stroke="#a43534" stroke-width="1.2"/>
+<path d="M 252 154 l 5 3 -5 3 Z" fill="#a43534"/>
+<text x="264" y="160" text-anchor="start" fill="#172d40" font-size="8.7" font-weight="normal">Leave a gap and retain the pair (0, 4).</text>
+</g>
+</svg>
