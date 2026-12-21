@@ -92,7 +92,7 @@ python lab-paper-figure/scripts/style_check.py work/examples/framework.pptx --wi
 python lab-paper-figure/scripts/style_check.py work/examples/intro-column.pptx --width-pt 216 --strict
 ```
 
-检查器读取实际 PPTX，列出字体、加粗比例、纸面字号、线宽、配色和外沿。还会按纸面尺寸调整文字预算，估计网格覆盖、最大空矩形和独立分框。可加 `--pdf 对应文件.pdf` 核对导出时的字体替换。缩印后仍需目视检查技术关系、裁切和可读性。可选依赖 Pillow 用于缩略图联系表，PyMuPDF 用于 PDF 校样。
+检查器读取实际 PPTX，列出字体、加粗比例、纸面字号、线宽、配色和外沿。还会按纸面尺寸调整文字预算，估计网格覆盖、最大空矩形和独立分框。即使总字数低，纯数字标签占比过高也会提示试画只标关键读数的一版。核对数据是读图任务时应保留必要的完整数值。可加 `--pdf 对应文件.pdf` 核对导出时的字体替换。缩印后仍需目视检查技术关系、裁切和可读性。可选依赖 Pillow 用于缩略图联系表，PyMuPDF 用于 PDF 校样。
 
 完整绘图时复制[记录模板](lab-paper-figure/assets/review-template.json)到项目中。先按[指南](lab-paper-figure/references/review.md)选定每张图的主旨、主角、必要辅助和图外细节。检索和绘图前就能运行规划检查。
 
