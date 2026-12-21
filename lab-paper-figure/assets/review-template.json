@@ -22,13 +22,22 @@
       "omit": ""
     }
   ],
-  "core_points": [
-    ""
-  ],
   "figures": [
     {
       "name": "Intro",
       "kind": "intro",
+      "focus": {
+        "takeaway": "",
+        "primary": "",
+        "cuts": [
+          {
+            "item": "",
+            "to": "",
+            "why": ""
+          }
+        ],
+        "first_read": ""
+      },
       "page": 1,
       "width_pt": 396,
       "sketch_a": "",
@@ -75,13 +84,26 @@
           "b": "",
           "chosen": "",
           "why": "",
-          "visible": ""
+          "visible": "",
+          "needed": ""
         }
       ]
     },
     {
       "name": "Framework",
       "kind": "framework",
+      "focus": {
+        "takeaway": "",
+        "primary": "",
+        "cuts": [
+          {
+            "item": "",
+            "to": "",
+            "why": ""
+          }
+        ],
+        "first_read": ""
+      },
       "page": 1,
       "width_pt": 396,
       "sketch_a": "",
@@ -128,7 +150,8 @@
           "b": "",
           "chosen": "",
           "why": "",
-          "visible": ""
+          "visible": "",
+          "needed": ""
         }
       ]
     }

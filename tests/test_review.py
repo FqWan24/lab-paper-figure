@@ -87,6 +87,12 @@ class ReviewTest(unittest.TestCase):
         self.fig = dict(
             name="Fig",
             kind="framework",
+            focus=dict(
+                takeaway="Selecting the maximum keeps the middle value.",
+                primary="Selection",
+                first_read="The marked middle cell stands out across all rows.",
+                cuts=[dict(item="Tie rule", to="caption", why="The top value is unique.")],
+            ),
             page=1,
             width_pt=396,
             sketch_a="4.png",
@@ -107,9 +113,7 @@ class ReviewTest(unittest.TestCase):
             decision="Tallest bars <clear>",
             concepts=[point],
         )
-        self.plan = dict(
-            core_points=["Selection"], gallery="gallery.json", pinterest=pins, figures=[self.fig]
-        )
+        self.plan = dict(gallery="gallery.json", pinterest=pins, figures=[self.fig])
         self.count = 0
 
     def cli(self, expected=2, *flags):
@@ -139,9 +143,9 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(result.returncode, expected, result.stderr + result.stdout)
         out = self.root / f"{name}.json"
         html = self.root / f"{name}.html"
-        if expected == 2:
+        if expected == 2 or "--plan-only" in flags:
             self.assertFalse(out.exists() or html.exists())
-            return result.stderr
+            return result.stderr if expected == 2 else result.stdout
         return json.loads(out.read_text(encoding="utf-8")), html.read_text(encoding="utf-8")
 
     def test_complete_summary_and_local_html(self):
@@ -152,8 +156,101 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(result["chosen"], 3)
         self.assertEqual(len(result["rounds"]), 3)
         self.assertEqual(result["rounds"][2]["groups"], ["F1"])
+        self.assertEqual(
+            (result["primary"], result["focus_group"], result["off_page"]), ("Selection", "F1", 1)
+        )
         self.assertIn("&lt;clear&gt;", page)
         self.assertNotIn('src="https:', page)
+
+    def test_plan_before_sources_or_rendering(self):
+        focus = self.fig["focus"]
+        del focus["first_read"]
+        self.cli()  # A final review must report what stood out in the actual rendering.
+        self.plan = dict(
+            figures=[dict(name="Fig", kind="framework", focus=focus, concepts=[dict(name="Selection")])]
+        )
+        self.assertIn("planned", self.cli(0, "--plan-only"))
+        self.cli(2, "--plan-only", "--require-full")
+        focus["primary"] = "Unlisted"
+        self.cli(2, "--plan-only")
+
+    def test_first_read_cannot_be_a_copy_of_the_intended_message(self):
+        focus = self.fig["focus"]
+        for text in (focus["primary"], focus["takeaway"].upper().rstrip(".") + "!"):
+            with self.subTest(text=text):
+                focus["first_read"] = text
+                self.cli()
+
+    def test_one_identifiable_primary_and_takeaway(self):
+        focus = self.fig["focus"]
+        for key, value in (
+            ("primary", ""),
+            ("primary", ["Selection"]),
+            ("primary", "Tie rule"),
+            ("takeaway", " "),
+        ):
+            with self.subTest(key=key, value=value):
+                self.fig["focus"] = dict(focus, **{key: value})
+                self.cli(2, "--plan-only")
+        self.fig["focus"] = focus
+        self.fig["concepts"].append(dict(self.fig["concepts"][0]))
+        self.cli(2, "--plan-only")
+
+    def test_support_requires_a_reason_even_when_it_shares_the_main_group(self):
+        supporting = dict(self.fig["concepts"][0], name="Row order")
+        self.fig["concepts"].append(supporting)
+        self.cli(2, "--plan-only")
+        self.cli()
+        supporting["needed"] = "Without row alignment, a single winner could be mistaken for three."
+        self.cli(0, "--plan-only")
+        self.cli(0, "--require-full")
+        self.fig["focus"]["cuts"][0]["item"] = "Row order"
+        self.cli()
+
+    def test_cuts_must_be_explained_and_off_the_page(self):
+        cut = self.fig["focus"]["cuts"][0]
+        for key, value in (("item", "Selection"), ("item", ""), ("to", "figure"), ("why", "")):
+            with self.subTest(key=key, value=value):
+                self.fig["focus"]["cuts"] = [dict(cut, **{key: value})]
+                self.cli(2, "--plan-only")
+        self.fig["focus"]["cuts"] = [cut, dict(cut, item="TIE RULE.", to="body")]
+        self.cli(2, "--plan-only")
+        self.fig["focus"]["cuts"] = []
+        self.cli()
+        self.fig["focus"]["minimal"] = "Removing the only comparison would hide what won."
+        self.cli(0, "--require-full")
+
+    def test_shared_subject_can_support_two_different_readings(self):
+        intro = dict(self.fig, name="Intro", kind="intro", focus=dict(self.fig["focus"]))
+        self.plan["figures"].append(intro)
+        self.cli(2, "--plan-only")
+        intro["focus"]["takeaway"] = "The first item loses despite its early position."
+        intro["focus"]["cuts"] = [
+            dict(item="Full scoring procedure", to="other_figure", why="The method explains scoring."),
+            dict(item="Optimizer", to="body", why="Training is outside this example."),
+            dict(item="Repeated legend", to="omit", why="The shared row labels suffice."),
+        ]
+        self.cli(0, "--plan-only")
+        self.plan["core_points"] = ["Selection"]
+        del intro["focus"]
+        self.cli(2, "--plan-only")
+
+    def test_legacy_inventory_cannot_claim_a_full_focus_review(self):
+        del self.fig["focus"]
+        self.cli()
+        self.plan["core_points"] = ["Selection", "Tie rule"]
+        for data, _ in (self.cli(0), self.cli(1, "--require-full")):
+            self.assertEqual(data["status"], "limited")
+            self.assertTrue(data["limits"])
+
+    def test_focus_and_removed_details_escape_markup(self):
+        focus = self.fig["focus"]
+        focus["takeaway"] = "Choose <winner> & keep its position."
+        focus["cuts"][0]["item"] = "<script>fake()</script>"
+        _, page = self.cli(0)
+        self.assertIn("&lt;winner&gt; &amp; keep its position.", page)
+        self.assertIn("&lt;script&gt;fake()&lt;/script&gt;", page)
+        self.assertNotIn("<script>fake()", page)
 
     def test_limited_sources_require_disclosure(self):
         self.plan.update(gallery="", pinterest=[])
@@ -190,7 +287,8 @@ class ReviewTest(unittest.TestCase):
         self.assertIn("PNG", self.cli())
 
     def test_distinct_selected_figures(self):
-        self.plan["figures"].append(dict(self.fig, name="Intro", kind="intro"))
+        focus = dict(self.fig["focus"], takeaway="The first item loses despite its early position.")
+        self.plan["figures"].append(dict(self.fig, name="Intro", kind="intro", focus=focus))
         self.assertIn("distinct selected", self.cli())
 
     def test_hidden_group_does_not_verify_concept(self):
@@ -223,10 +321,7 @@ class ReviewTest(unittest.TestCase):
         self.fig["rounds"].pop()
         self.cli()
 
-    def test_missing_mechanism_or_invalid_mapping(self):
-        self.plan["core_points"].append("Normalization")
-        self.cli()
-        self.plan["core_points"].pop()
+    def test_invalid_mapping(self):
         point = self.fig["concepts"][0]
         for key, value in (("group", "F2"), ("ranks", [21]), ("b", point["a"].upper())):
             with self.subTest(key=key):

@@ -165,6 +165,68 @@ def references(base, doc, keys):
     return rows, limits
 
 
+DESTINATIONS = {"caption": "图注", "body": "正文", "other_figure": "另一幅图", "omit": "省去"}
+
+
+def identity(value):
+    return re.sub(r"\s+", "", value).casefold().rstrip("。.!！?？")
+
+
+def selection(doc, *, planning=False):
+    """Decide what belongs on each page independently of the list of report sections."""
+    figures = doc["figures"]
+    require(isinstance(figures, list) and figures, "Supply the figures to design.")
+    keys = {note(fig, "name") for fig in figures}
+    require(len(keys) == len(figures), "Give every figure a unique name.")
+    legacy = "core_points" in doc and all("focus" not in fig for fig in figures) and not planning
+    claims = {}
+    for fig in figures:
+        key, kind = fig["name"], fig["kind"]
+        require(kind in ("framework", "intro"), "Choose intro or framework for each figure.")
+        concepts = fig["concepts"]
+        require(
+            isinstance(concepts, list) and concepts, key + ": choose a visible mechanism or contrast."
+        )
+        names = [note(p, "name") for p in concepts]
+        visible = {identity(name) for name in names}
+        require(len(visible) == len(names), key + ": duplicate visible concept.")
+        if legacy:
+            continue
+        focus = fig.get("focus")
+        require(isinstance(focus, dict), key + ": choose one focus before drawing.")
+        primary = note(focus, "primary")
+        require(primary in names, key + ": primary must name one visible concept.")
+        claim = identity(note(focus, "takeaway"))
+        require(
+            claim and claims.setdefault(claim, kind) == kind,
+            "Give Intro and Framework different takeaways.",
+        )
+        for point in concepts:
+            if note(point, "name") != primary:
+                note(point, "needed")
+        cuts = focus.get("cuts")
+        require(isinstance(cuts, list), key + ": record which details stay off this page in cuts.")
+        if not cuts:
+            note(focus, "minimal")
+        excluded = set()
+        for cut in cuts:
+            item = identity(note(cut, "item"))
+            require(
+                item and item not in visible and item not in excluded,
+                key + ": name the specific detail removed, separate from retained concepts.",
+            )
+            excluded.add(item)
+            require(cut.get("to") in DESTINATIONS, "Choose caption, body, other_figure or omit.")
+            note(cut, "why")
+        if not planning:
+            read = identity(note(focus, "first_read"))
+            require(
+                read and read not in (claim, identity(primary)),
+                key + ": describe what actually stands out in the thumbnail.",
+            )
+    return keys, legacy
+
+
 def evaluate(base, obj, rows, style_path, chosen_pages, chosen_images):
     key = note(obj, "name")
     page = obj.get("page", 1)
@@ -211,12 +273,8 @@ def evaluate(base, obj, rows, style_path, chosen_pages, chosen_images):
     require(not issues, key + ": resolve style errors: " + ", ".join(issues))
     if picked["issues"]:
         note(obj, "review_notes")
-    names = set()
-    require(obj["concepts"], key + ": list the report's core mechanisms.")
     for point in obj["concepts"]:
         title = note(point, "name")
-        require(title not in names, "Duplicate concept: " + title)
-        names.add(title)
         for field in ("source", "operation", "why", "visible"):
             note(point, field)
         require(
@@ -236,30 +294,25 @@ def evaluate(base, obj, rows, style_path, chosen_pages, chosen_images):
         )
         if not ranks:
             note(point, "alternative")
-    return {"name": key, "chosen": choice, "rounds": stats, "concepts": len(names)}
+    result = {"name": key, "chosen": choice, "rounds": stats, "concepts": len(obj["concepts"])}
+    if "focus" in obj:
+        focus = obj["focus"]
+        result["primary"] = note(focus, "primary")
+        result["focus_group"] = next(
+            p["group"] for p in obj["concepts"] if note(p, "name") == result["primary"]
+        )
+        result["off_page"] = len(focus["cuts"])
+    return result
 
 
 def review(plan):
     base = plan.resolve().parent
     doc = json.loads(plan.read_text(encoding="utf-8-sig"))
     figures = doc["figures"]
-    keys = {note(obj, "name") for obj in figures}
-    require(figures and len(keys) == len(figures), "Give every figure a unique name.")
-    for fig in figures:
-        require(fig["kind"] in ("framework", "intro"), "Choose intro or framework for each figure.")
-    points = doc["core_points"]
-    require(
-        isinstance(points, list)
-        and points
-        and all(isinstance(p, str) and p.strip() for p in points)
-        and len(set(points)) == len(points),
-        "List distinct core_points from the report.",
-    )
-    frames = [fig for fig in figures if fig["kind"] == "framework"]
-    covered = {note(point, "name") for fig in frames or figures for point in fig["concepts"]}
-    missing = set(points) - covered
-    require(not missing, "Missing core_points: " + ", ".join(sorted(missing)))
+    keys, legacy = selection(doc)
     rows, limits = references(base, doc, keys)
+    if legacy:
+        limits.append("旧版记录缺少每幅图的主旨和取舍。按新模板补齐 focus 并重新复核。")
     profile = style.DEFAULT
     if doc.get("style"):
         profile = local(base, doc["style"])
@@ -299,6 +352,9 @@ def compare(doc, summary, base):
         f"<p>{len(doc['figures'])} 张图　·　{summary['gallery_count']} 篇论文　·　{summary['pin_count']} 张 Pinterest 参考图</p>",
         "<p>点击图片看原尺寸。覆盖率按网格估计，红框标注最大空区，需结合读序判断是否保留。</p>",
         '<input type="checkbox" id="space"><label for="space">标出各稿最大空区</label>',
+        '<input type="checkbox" id="tiny"><label for="tiny">缩至缩略图，先看最醒目的变化</label>',
+        "<style>#tiny:checked~article .proof{max-width:320px}#tiny:checked~article p,"
+        "#tiny:checked~article small,#tiny:checked~.decision{display:none}</style>",
     ]
 
     def picture(name, void=None):
@@ -315,8 +371,34 @@ def compare(doc, summary, base):
         parts.append("<p>受限　" + escape(limit) + "</p>")
     for fig, result in zip(doc["figures"], summary["figures"]):
         parts.append("<h2>" + escape(result["name"]) + "</h2>")
+        if "focus" in fig:
+            focus = fig["focus"]
+            parts.append("<details><summary>看完缩略图，再核对主旨与取舍</summary>")
+            for label, value in (
+                ("一句话", focus["takeaway"]),
+                ("主角", focus["primary"] + " · " + result["focus_group"]),
+                ("第一眼", focus["first_read"]),
+            ):
+                parts.append("<p><b>" + label + "</b>" + escape(value) + "</p>")
+            for cut in focus["cuts"]:
+                parts.append(
+                    "<p><b>"
+                    + DESTINATIONS[cut["to"]]
+                    + "</b>"
+                    + escape(cut["item"])
+                    + "　"
+                    + escape(cut["why"])
+                    + "</p>"
+                )
+            if not focus["cuts"]:
+                parts.append("<p>" + escape(focus["minimal"]) + "</p>")
+            parts.append("</details>")
         parts.append(
-            "<p><b>采用第 " + str(result["chosen"]) + " 稿</b>" + escape(fig["decision"]) + "</p>"
+            '<p class="decision"><b>采用第 '
+            + str(result["chosen"])
+            + " 稿</b>"
+            + escape(fig["decision"])
+            + "</p>"
         )
         parts.append(
             '<details><summary>构图与技术画法 A / B</summary><div class="pair">'
@@ -365,6 +447,7 @@ def compare(doc, summary, base):
                 ("chosen", "采用"),
                 ("why", "取舍"),
                 ("visible", "可见证据"),
+                ("needed", "删掉会怎样"),
                 ("ranks", "论文参考排名"),
                 ("alternative", "补查"),
             ):
@@ -390,6 +473,11 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("plan", type=Path, help="Review JSON, all paths relative to this folder")
     cli.add_argument(
+        "--plan-only",
+        action="store_true",
+        help="Check focus and omissions before drawing, without renders",
+    )
+    cli.add_argument(
         "--out", help="Base filename for the local .html and .json reports", default="comparison"
     )
     cli.add_argument(
@@ -397,6 +485,14 @@ def main():
     )
     args = cli.parse_args()
     try:
+        if args.plan_only:
+            require(
+                not args.require_full,
+                "Choose --plan-only before drawing or --require-full after rendering.",
+            )
+            keys, _ = selection(json.loads(args.plan.read_text(encoding="utf-8-sig")), planning=True)
+            print("planned", len(keys), "figures. Render and review the selected content next.")
+            return 0
         require(re.fullmatch(r"[\w-]+", args.out), "Use a simple output name.")
         doc, result = review(args.plan)
         base = args.plan.resolve().parent
